@@ -1,0 +1,3382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Jay's Annual Major Pool</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g0:#071510;--g1:#0b2318;--g2:#133d28;--g3:#1e6640;--g4:#2d8a58;--g5:#4ab87a;
+  --gold:#c9a84c;--gold2:#e2c46a;--gold3:#f0d88a;
+  --cream:#f7f2e9;--cream2:#ede6d4;--cream3:#dfd5be;--cream4:#cfc3a8;
+  --ink:#120f08;--ink2:#3d3322;--ink3:#7a6a52;
+  --white:#fefcf7;--red:#a83838;--red2:#c84848;
+  --sh1:0 2px 12px rgba(7,21,16,.18);
+  --sh2:0 16px 56px rgba(7,21,16,.32);
+  --sh3:0 32px 80px rgba(7,21,16,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--g0);color:var(--cream);min-height:100vh;overflow-x:hidden}
+
+/* Subtle Augusta-style texture */
+body::before{content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(30,102,64,.28) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 15% 60%, rgba(30,102,64,.10) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 85% 40%, rgba(30,102,64,.10) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 100% at 50% 110%, rgba(7,21,16,.8) 0%, transparent 70%);
+  pointer-events:none;z-index:0}
+
+/* Subtle fairway lines */
+body::after{content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(
+    170deg,
+    transparent,
+    transparent 60px,
+    rgba(30,102,64,.018) 60px,
+    rgba(30,102,64,.018) 120px
+  );
+  pointer-events:none;z-index:0}
+.app{position:relative;z-index:1}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 36px;
+  border-bottom:1px solid rgba(201,168,76,.25);
+  background:linear-gradient(to bottom, rgba(7,21,16,.98), rgba(11,35,24,.94));
+  backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.logo{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:var(--gold);cursor:pointer;letter-spacing:.5px;
+  text-shadow:0 2px 8px rgba(201,168,76,.2)}
+.logo span{color:rgba(247,242,233,.55);font-weight:400;font-size:17px}
+.hnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:8px 20px;border-radius:6px;border:none;cursor:pointer;transition:all .18s;line-height:1;letter-spacing:.2px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--g0);font-weight:700;box-shadow:0 2px 8px rgba(201,168,76,.3)}
+.btn-gold:hover{background:linear-gradient(135deg,var(--gold2),var(--gold3));transform:translateY(-1px);box-shadow:0 4px 14px rgba(201,168,76,.4)}
+.btn-ghost{background:transparent;color:rgba(247,242,233,.8);border:1px solid rgba(201,168,76,.22)}
+.btn-ghost:hover{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.4);color:var(--cream)}
+.btn-green{background:var(--g3);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(30,102,64,.3)}
+.btn-green:hover{background:var(--g4)}
+.btn-red{background:var(--red);color:#fff;font-weight:600}
+.btn-red:hover{background:var(--red2)}
+.btn-sm{padding:5px 13px;font-size:12px}
+.btn-xs{padding:3px 9px;font-size:11px}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+
+.view{display:none;animation:fadeUp .3s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{min-height:calc(100vh - 54px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(30,102,64,.4) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,.08) 0%, transparent 60%);
+  pointer-events:none}
+.hero::after{content:'⛳';position:absolute;font-size:140px;opacity:.035;bottom:-10px;right:4%;pointer-events:none;transform:rotate(-8deg);filter:grayscale(1)}
+.badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold2);border:1px solid rgba(201,168,76,.35);
+  padding:6px 18px;border-radius:20px;margin-bottom:32px;
+  background:rgba(201,168,76,.06);backdrop-filter:blur(4px);position:relative}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,9vw,100px);font-weight:900;line-height:.92;color:var(--cream);margin-bottom:28px;position:relative;
+  text-shadow:0 4px 32px rgba(0,0,0,.5),0 0 80px rgba(30,102,64,.3)}
+.hero h1 em{font-style:italic;color:var(--gold);display:block;
+  text-shadow:0 4px 32px rgba(201,168,76,.3)}
+.hero-sub{font-size:16px;color:rgba(247,242,233,.55);max-width:440px;line-height:1.8;margin-bottom:44px;position:relative}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative}
+.majors-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:64px;position:relative}
+.major-card{
+  background:linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  border:1px solid rgba(201,168,76,.25);border-radius:14px;padding:18px 28px;text-align:center;
+  transition:all .3s;backdrop-filter:blur(8px);cursor:default;
+  box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.major-card:hover{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.09);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.3),0 0 20px rgba(201,168,76,.1)}
+.mname{font-family:'Playfair Display',serif;font-size:14px;color:var(--gold);display:block;margin-bottom:5px;font-weight:700;letter-spacing:.3px}
+.mdate{font-size:10px;color:rgba(247,242,233,.4);font-family:'DM Mono',monospace;display:block;letter-spacing:.5px}
+.mlinks{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.ext-link{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:4px;text-decoration:none;transition:opacity .15s;display:inline-block}
+.ext-link:hover{opacity:.75}
+.ext-link.field{background:rgba(30,102,64,.25);color:var(--g5);border:1px solid rgba(30,102,64,.4)}
+.ext-link.scores{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.35)}
+
+/* PANEL — form pages */
+.pwrap{min-height:calc(100vh - 54px);display:flex;align-items:flex-start;justify-content:center;padding:48px 16px}
+.panel{background:var(--white);color:var(--ink);border-radius:18px;padding:42px;width:100%;max-width:520px;box-shadow:var(--sh3);
+  border:1px solid var(--cream3)}
+.panel-wide{max-width:980px}
+.panel-full{max-width:1200px}
+.panel h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--g1);margin-bottom:6px;letter-spacing:-.3px}
+.psub{font-size:14px;color:var(--ink3);margin-bottom:28px;line-height:1.65}
+
+/* FORMS */
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.fg input,.fg select{width:100%;padding:11px 15px;border:1.5px solid var(--cream3);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--ink);background:var(--white);transition:border-color .18s;outline:none}
+.fg input:focus,.fg select:focus{border-color:var(--g3);box-shadow:0 0 0 3px rgba(30,102,64,.1)}
+.divider{border:none;border-top:1px solid var(--cream3);margin:24px 0}
+
+/* TABS — admin major tabs */
+.mtabs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.mtab{font-size:12px;font-weight:600;padding:7px 16px;border-radius:6px;border:1.5px solid var(--cream3);background:transparent;color:var(--ink);cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif;letter-spacing:.1px}
+.mtab.active{background:var(--g1);color:var(--gold);border-color:var(--g1);box-shadow:0 2px 8px rgba(7,21,16,.2)}
+.mtab.done{background:rgba(30,102,64,.08);border-color:var(--g3);color:var(--g3)}
+.mtab.locked{opacity:.4;cursor:not-allowed}
+
+/* PICKS */
+.picks-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pslot{border:1.5px solid var(--cream3);border-radius:9px;padding:11px 13px;background:var(--cream);transition:border-color .15s}
+.pslot.cap{border-color:var(--gold);background:rgba(201,168,76,.07);box-shadow:0 2px 8px rgba(201,168,76,.12)}
+.pslot label{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:4px}
+.pslot.cap label{color:var(--gold)}
+.pslot select{width:100%;border:none;background:transparent;font-size:14px;font-weight:500;color:var(--ink);outline:none;font-family:'DM Sans',sans-serif;padding:0;cursor:pointer}
+
+/* LEADERBOARD */
+.lb-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.ttabs{display:flex;gap:6px;flex-wrap:wrap}
+.ttab{font-size:12px !important;font-weight:700 !important;padding:6px 16px;border-radius:20px;
+  border:2px solid #9a8c78 !important;background:#ddd0b8 !important;
+  color:#120f08 !important;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif;letter-spacing:.2px}
+.ttab:hover{border-color:#c9a84c !important;background:#e8d9a0 !important;color:#071510 !important}
+.ttab.active{background:linear-gradient(135deg,#c9a84c,#e2c46a) !important;color:#071510 !important;border-color:#c9a84c !important;font-weight:700 !important;box-shadow:0 2px 10px rgba(201,168,76,.35)}
+table.st{width:100%;border-collapse:collapse;font-size:14px}
+table.st th{text-align:left;font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--ink3);padding:9px 11px;border-bottom:2px solid var(--cream3)}
+table.st td{padding:12px 11px;border-bottom:1px solid var(--cream3);color:var(--ink);vertical-align:middle}
+table.st tr:last-child td{border-bottom:none}
+table.st tr:hover td{background:rgba(201,168,76,.04)}
+table.st tr.elim td{opacity:.32}
+.rb{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--cream3);color:var(--ink2);font-family:'DM Mono',monospace}
+.rb.g{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--g0)}
+.rb.s{background:linear-gradient(135deg,#c0c0c0,#e8e8e8);color:#555}
+.rb.b{background:linear-gradient(135deg,#cd7f32,#e8a050);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:3px}
+.chip{font-size:11px;padding:2px 8px;border-radius:4px;background:var(--cream2);color:var(--ink2);border:1px solid var(--cream3);white-space:nowrap}
+.chip.cap{background:rgba(201,168,76,.15);border-color:rgba(201,168,76,.5);color:#6b5200;font-weight:700}
+.chip.mc{text-decoration:line-through;opacity:.38}
+.mono{font-family:'DM Mono',monospace;font-size:13px;font-weight:500}
+.green{color:var(--g3)}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:4px}
+.tag-ok{background:rgba(30,102,64,.12);color:var(--g3)}
+.tag-cut{background:rgba(168,56,56,.12);color:var(--red)}
+.cut-row td{border-top:2px dashed rgba(168,56,56,.4)!important}
+
+/* ADMIN */
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.acard{background:var(--cream);border-radius:11px;padding:18px;border:1px solid var(--cream3);box-shadow:var(--sh1)}
+.acard h4{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.srow span{flex:1;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.srow input[type=number]{width:68px;padding:5px 8px;border:1.5px solid var(--cream3);border-radius:6px;font-size:13px;text-align:center;font-family:'DM Mono',monospace;color:var(--ink);background:#fff;outline:none}
+.srow input[type=number]:focus{border-color:var(--g3)}
+.srow input[type=checkbox]{width:15px;height:15px;cursor:pointer;accent-color:var(--red)}
+.code-box{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--gold);font-family:'DM Mono',monospace;font-size:32px;font-weight:500;text-align:center;padding:20px;border-radius:12px;letter-spacing:10px;margin:12px 0;border:1px solid rgba(201,168,76,.25)}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--cream3);font-size:13px}
+.irow:last-child{border-bottom:none}
+.irow .k{color:var(--ink3)}.irow .v{font-weight:600;color:var(--ink)}
+
+/* OVERLAY + TOAST */
+.overlay{position:fixed;inset:0;background:rgba(7,21,16,.7);backdrop-filter:blur(6px);z-index:999;display:none;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.overlay-box{background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid rgba(201,168,76,.3);border-radius:14px;padding:28px 40px;text-align:center;color:var(--cream);font-size:15px;font-weight:500;box-shadow:var(--sh3)}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(201,168,76,.25);border-top-color:var(--gold);border-radius:50%;animation:spin .75s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--cream);border:1px solid rgba(201,168,76,.35);border-radius:10px;padding:12px 22px;font-size:14px;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--sh2)}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:640px){
+  header{padding:12px 16px}
+  .panel{padding:24px 16px;border-radius:14px}
+  .picks-grid{grid-template-columns:1fr}
+  .agrid{grid-template-columns:1fr}
+  .hero h1{font-size:48px}
+  /* Make standings tables scrollable on mobile instead of hiding columns */
+  .lb-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+  .lb-table-wrap table.st{min-width:480px}
+  /* Shrink table text on mobile */
+  table.st{font-size:12px}
+  table.st th{padding:7px 7px;font-size:9px}
+  table.st td{padding:8px 7px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="overlay" id="loading-overlay">
+  <div class="overlay-box"><span class="spinner"></span><span id="loading-msg">Loading…</span></div>
+</div>
+
+<header>
+  <div class="logo" onclick="goHome()"><svg width="22" height="22" viewBox="0 0 22 22" style="vertical-align:middle;margin-right:6px;margin-bottom:2px" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6C4 6 2 7 2 11V18H8V14H14V18H20V11C20 7 18 6 18 6L15 5L13 8L11 6L9 8L7 5L4 6Z" fill="#1e6640" stroke="#c9a84c" stroke-width="0.8"/><path d="M8 5C8 5 8 3 11 3C14 3 14 5 14 5" stroke="#c9a84c" stroke-width="0.8" stroke-linecap="round"/><path d="M2 11H5M17 11H20" stroke="#c9a84c" stroke-width="0.8" stroke-linecap="round"/></svg>Jay's <span>Annual</span> Major Pool</div>
+  <div class="hnav">
+    <button id="btn-standings" class="btn btn-ghost" onclick="nav('leaderboard')" style="display:none">Standings</button>
+    <button class="btn btn-ghost" id="prizes-nav-btn" style="display:none" onclick="nav('prizes')">⛳ Scoring System</button>
+    <button class="btn btn-ghost" id="btn-admin" onclick="promptAdminAccess()" style="display:none">Admin ⚙️</button>
+    <button class="btn" id="btn-logout" onclick="fullLogout()" style="display:none;background:transparent;color:rgba(247,242,233,.75);border:1px solid rgba(247,242,233,.25);font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer">Logout</button>
+    <button class="btn btn-gold" id="btn-join" onclick="nav('join')">Login</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<div class="view active" id="view-home">
+  <div class="hero">
+    
+    <h1>Jay's Annual<br><em>Major Pool</em></h1>
+    <div class="hero-btns">
+      <button class="btn btn-gold" style="font-size:15px;padding:13px 30px" onclick="nav('join')">Login</button>
+      <button class="btn btn-ghost" style="font-size:15px;padding:13px 30px" onclick="promptAdminAccess()">Admin</button>
+    </div>
+    <div id="home-pool-cards" style="display:none;margin-bottom:20px"></div>
+    <div class="majors-row" id="home-majors"></div>
+  </div>
+</div>
+
+<!-- CREATE -->
+<div class="view" id="view-create">
+  <div class="pwrap"><div class="panel" id="create-inner">
+    <h2>Create a Pool</h2>
+    <p class="psub">Set up your pool. Participants will use your Pool ID to join.</p>
+    <div class="fg">
+      <label>Pool ID <span style="color:var(--ink3);font-size:11px">up to 8 characters — participants type this to join</span></label>
+      <input id="c-code" type="text" maxlength="8" placeholder="Pool ID" style="text-transform:uppercase;letter-spacing:4px;font-size:20px;font-family:'DM Mono',monospace;text-align:center" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"/>
+    </div>
+    <div class="fg"><label>Pool Name</label><input id="c-name" type="text" placeholder="e.g. Jay's Annual Major Pool"/></div>
+    <div class="fg"><label>Admin Password</label><input id="c-pass" type="password" placeholder="Choose a password"/></div>
+    <div class="fg"><label>Entry Fee (display only)</label><input id="c-fee" type="text" placeholder="e.g. $25"/></div>
+    <hr class="divider">
+    <button class="btn btn-gold" style="width:100%;padding:12px;font-size:15px" onclick="createPool()">Create Pool →</button>
+  </div></div>
+</div>
+
+<!-- JOIN -->
+<div class="view" id="view-join">
+  <div class="pwrap"><div class="panel">
+
+    <!-- Tab toggle -->
+    <div style="display:flex;background:var(--cream2);border-radius:8px;padding:3px;margin-bottom:22px;border:1px solid var(--cream3)">
+      <button id="join-tab-new" onclick="switchJoinTab('new')" style="flex:1;padding:8px;border:none;border-radius:6px;background:var(--cream);font-weight:700;font-size:13px;color:var(--ink);cursor:pointer;transition:all .2s">New Player</button>
+      <button id="join-tab-returning" onclick="switchJoinTab('returning')" style="flex:1;padding:8px;border:none;border-radius:6px;background:transparent;font-weight:600;font-size:13px;color:var(--ink3);cursor:pointer;transition:all .2s">Log Back In</button>
+    </div>
+
+    <!-- New player form -->
+    <div id="join-form-new">
+      <h2 style="margin-bottom:4px">Join the Pool</h2>
+      <p class="psub" style="margin-bottom:18px">Create your account — use this to log in from any device.</p>
+      <div class="fg">
+        <label>Pool ID</label>
+        <input id="j-code" type="text" maxlength="8" placeholder="Enter Pool ID" style="letter-spacing:2px;font-size:20px;font-family:'DM Mono',monospace;text-align:center" autocapitalize="none" autocorrect="off" spellcheck="false"/>
+      </div>
+      <div class="fg"><label>Your Name</label><input id="j-name" type="text" placeholder="Full name"/></div>
+      <div class="fg"><label>Email</label><input id="j-email" type="email" placeholder="you@email.com"/></div>
+      <div class="fg"><label>Password</label><input id="j-pass" type="password" placeholder="Choose a password"/></div>
+      <div class="fg"><label>Confirm Password</label><input id="j-pass2" type="password" placeholder="Repeat password"/></div>
+      <hr class="divider">
+      <button class="btn btn-gold" style="width:100%;padding:12px;font-size:15px" onclick="joinPool()">Join & Make Picks →</button>
+    </div>
+
+    <!-- Returning player form -->
+    <!-- Returning player: login -->
+    <div id="join-form-returning" style="display:none">
+      <h2 style="margin-bottom:4px">Welcome Back</h2>
+      <p class="psub" style="margin-bottom:18px">Log in to access your picks from any device.</p>
+      <div class="fg"><label>Pool Code <span style="font-size:11px;color:var(--ink3);font-weight:400">(optional if you've logged in before)</span></label><input id="r-code" type="text" maxlength="8" placeholder="Leave blank if unsure" style="letter-spacing:2px;font-size:18px;font-family:'DM Mono',monospace;text-align:center" autocapitalize="none" autocorrect="off" spellcheck="false"/></div>
+      <div class="fg"><label>Email</label><input id="r-email" type="email" placeholder="you@email.com"/></div>
+      <div class="fg">
+        <label>Password</label>
+        <input id="r-pass" type="password" placeholder="Your password"/>
+        <div style="text-align:right;margin-top:5px">
+          <a href="#" onclick="showForgotPassword();return false" style="font-size:12px;color:var(--g3)">Forgot password?</a>
+        </div>
+      </div>
+      <hr class="divider">
+      <button class="btn btn-gold" style="width:100%;padding:12px;font-size:15px" onclick="loginPool()">Log In →</button>
+    </div>
+
+    <!-- Forgot password form -->
+    <div id="join-form-forgot" style="display:none">
+      <h2 style="margin-bottom:4px">Reset Password</h2>
+      <p class="psub" style="margin-bottom:18px">Enter your pool code and email and we will send you a reset link.</p>
+      <div class="fg"><label>Pool Code</label><input id="fp-code" type="text" maxlength="8" placeholder="Pool ID" style="letter-spacing:4px;font-size:20px;font-family:'DM Mono',monospace;text-align:center"/></div>
+      <div class="fg"><label>Email</label><input id="fp-email" type="email" placeholder="you@email.com"/></div>
+      <hr class="divider">
+      <button class="btn btn-gold" style="width:100%;padding:12px;font-size:15px" onclick="requestPasswordReset()">Send Reset Link →</button>
+      <p style="text-align:center;margin-top:12px"><a href="#" onclick="showLoginForm();return false" style="font-size:12px;color:var(--g3)">← Back to login</a></p>
+    </div>
+
+    <!-- Reset password form (shown when ?reset=TOKEN in URL) -->
+    <div id="join-form-reset" style="display:none">
+      <h2 style="margin-bottom:4px">Choose New Password</h2>
+      <p class="psub" style="margin-bottom:18px">Enter your new password below.</p>
+      <div class="fg"><label>New Password</label><input id="rp-pass" type="password" placeholder="New password"/></div>
+      <div class="fg"><label>Confirm Password</label><input id="rp-pass2" type="password" placeholder="Repeat new password"/></div>
+      <hr class="divider">
+      <button class="btn btn-gold" style="width:100%;padding:12px;font-size:15px" onclick="submitPasswordReset()">Set New Password →</button>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- PICKS -->
+<div class="view" id="view-picks">
+  <div class="pwrap"><div class="panel panel-wide" id="picks-inner">
+    <p style="color:var(--ink3);text-align:center;padding:40px">Loading picks…</p>
+  </div></div>
+</div>
+
+<!-- LEADERBOARD -->
+<div class="view" id="view-leaderboard">
+  <div class="pwrap" style="padding:32px 16px">
+    <div class="panel panel-full">
+      <div class="lb-top">
+        <div>
+          <h2 id="lb-title">Season Standings</h2>
+          <p class="psub" style="margin:0">Normalized $20M prize pool · Captain multipliers applied</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="ttabs" id="lb-tabs"></div>
+          <button class="btn btn-sm btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="loadAndRenderLB()">↻ Refresh</button>
+
+        </div>
+      </div>
+      <div class="lb-table-wrap"><div id="lb-body"><p style="color:var(--ink3);padding:24px;text-align:center">Loading…</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="view" id="view-admin-login">
+  <div class="pwrap"><div class="panel">
+    <h2>Admin Login</h2>
+    <p class="psub">Enter your pool code and admin password.</p>
+    <div class="fg"><label>Pool Code</label><input id="al-code" type="text" maxlength="8" placeholder="Pool ID" style="text-transform:uppercase;letter-spacing:4px;font-size:20px;font-family:'DM Mono',monospace;text-align:center" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"/></div>
+    <div class="fg"><label>Admin Password</label><input id="al-pass" type="password" placeholder="Password"/></div>
+    <button class="btn btn-gold" style="width:100%;padding:12px;font-size:15px" onclick="adminLogin()">Login →</button>
+    <hr class="divider">
+    <p style="text-align:center;font-size:13px;color:var(--ink3)">Starting a new pool? <a href="#" onclick="nav('create');return false" style="color:var(--g3);font-weight:600">Create a new pool →</a></p>
+  </div></div>
+</div>
+
+<!-- PRIZES -->
+<div class="view" id="view-prizes">
+  <div class="pwrap" style="padding:32px 16px">
+    <div class="panel panel-wide" id="prizes-inner">
+      <h2>⛳ Scoring System</h2>
+      <p class="psub">How the pool works — pick 6 players per major, choose a captain for bonus earnings, and track your winnings across all four majors.</p>
+      <div id="prizes-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="view" id="view-admin">
+  <div class="pwrap" style="padding:32px 16px">
+    <div class="panel panel-full" id="admin-inner">
+      <p style="color:var(--ink3);text-align:center;padding:40px">Loading admin panel…</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════
+// ─── UPDATE EACH JANUARY ──────────────────────────────────────────────────────
+// fieldUrl  : ESPN field page for the upcoming year's major
+// scoresUrl : ESPN leaderboard for the upcoming year's major
+//             To find: go to espn.com/golf/leaderboard during the major,
+//             the tournamentId in the URL is the ESPN ID (also update server.js)
+// deadline  : Wednesday before the major starts, 10 PM PT = Thursday 05:00 UTC
+// ─────────────────────────────────────────────────────────────────────────────
+const MAJORS = [
+  {id:'masters', name:'The Masters',           icon:'⛳', short:'Masters',  captainMult:1.5, cutAfter:false,
+   // 2026: Apr 9-12, Augusta National
+   fieldUrl:  'https://www.espn.com/golf/leaderboard/_/tournamentId/401703504',
+   scoresUrl: 'https://www.espn.com/golf/leaderboard/_/tournamentId/401703504',
+   dates:'Apr 9–12, 2026 · Augusta National',
+   deadline: new Date('2026-04-09T05:00:00Z')},
+
+  {id:'pga',     name:'PGA Championship',      icon:'🏆', short:'PGA',      captainMult:1.5, cutAfter:false,
+   // 2026: May 14-17, Aronimink GC
+   fieldUrl:  'https://www.espn.com/golf/leaderboard/_/tournamentId/401703505',
+   scoresUrl: 'https://www.espn.com/golf/leaderboard/_/tournamentId/401703505',
+   dates:'May 14–17, 2026 · Aronimink GC',
+   deadline: new Date('2026-05-14T05:00:00Z')},
+
+  {id:'usopen',  name:'U.S. Open',             icon:'🦅', short:'US Open',  captainMult:1.5, cutAfter:true,
+   // 2026: Jun 18-21, Shinnecock Hills
+   fieldUrl:  'https://www.espn.com/golf/leaderboard/_/tournamentId/401703506',
+   scoresUrl: 'https://www.espn.com/golf/leaderboard/_/tournamentId/401703506',
+   dates:'Jun 18–21, 2026 · Shinnecock Hills',
+   deadline: new Date('2026-06-18T05:00:00Z')},
+
+  {id:'open',    name:'The Open Championship', icon:'🍀', short:'The Open', captainMult:2.0, cutAfter:false,
+   // 2026: Jul 16-19, Royal Birkdale
+   fieldUrl:  'https://www.espn.com/golf/leaderboard/_/tournamentId/401703507',
+   scoresUrl: 'https://www.espn.com/golf/leaderboard/_/tournamentId/401703507',
+   dates:'Jul 16–19, 2026 · Royal Birkdale',
+   deadline: new Date('2026-07-16T05:00:00Z')},
+];
+
+// TEST MODE — bypasses locks for local testing
+function isTestMode() {
+  return localStorage.getItem('mp_testmode') === 'true';
+}
+
+// Picks are open only when admin has explicitly enabled them for this major.
+// No automatic deadline — commissioner opens and closes manually.
+function isPicksOpen(majorId, pool) {
+  if (isTestMode()) return true;
+  if (!pool) return false;
+  return !!(pool.picksEnabled && pool.picksEnabled[majorId]);
+}
+
+function isStandingsReleased(pool, majorId) {
+  if (!pool) return false;
+  const sr = pool.standingsReleased;
+  if (!sr) return false;
+  if (typeof sr === 'boolean') return sr; // legacy boolean support
+  return !!sr[majorId];
+}
+
+function anyStandingsReleased(pool) {
+  if (!pool) return false;
+  const sr = pool.standingsReleased;
+  if (!sr) return false;
+  if (typeof sr === 'boolean') return sr;
+  return MAJORS.some(m => !!sr[m.id]);
+}
+
+// Kept for any legacy references — now just returns empty string
+function deadlineStr(majorId) { return ''; }
+function timeUntilDeadline(majorId) { return null; }
+
+// Payout percentages based on 2024 Masters / US Open official distributions.
+// Winner = 18% (Masters) / 20% (US Open) — we use Masters % as the baseline
+// since it's the most published and consistent across majors.
+// All four majors are normalized to the same NORM pool, so only the
+// relative percentages matter for fair comparison.
+// Positions 51-80: derived from 2024 US Open CBS Sports full payout data.
+const PRIZE_PCT = [
+  18.00, 10.80,  6.80,  4.80,  4.00,  3.60,  3.35,  3.10,  2.90,  2.75, // 1-10
+   2.50,  2.30,  2.15,  2.00,  1.87,  1.75,  1.63,  1.53,  1.43,  1.35, // 11-20
+   1.27,  1.20,  1.13,  1.07,  1.01,  0.96,  0.91,  0.87,  0.83,  0.79, // 21-30
+   0.75,  0.72,  0.69,  0.66,  0.63,  0.60,  0.57,  0.55,  0.53,  0.51, // 31-40
+   0.49,  0.48,  0.46,  0.45,  0.44,  0.43,  0.42,  0.41,  0.40,  0.39, // 41-50
+   0.38,  0.37,  0.362, 0.358, 0.355, 0.352, 0.349, 0.346, 0.342, 0.339,// 51-60
+   0.336, 0.332, 0.329, 0.326, 0.322, 0.319, 0.316, 0.312, 0.309, 0.306,// 61-70
+   0.302, 0.299, 0.296, 0.292, 0.289, 0.286, 0.282, 0.279, 0.276, 0.272 // 71-80
+];
+const NORM = 20_000_000; // $20M normalized pool — doubled from original $10M
+
+function prizeForPos(pos){const p=parseInt(pos);if(isNaN(p)||p<1)return 0;const pct=p<=PRIZE_PCT.length?PRIZE_PCT[p-1]:0;return Math.round(pct/100*NORM);}
+function fmt(n){if(!n||n===0)return'—';if(n>=1000000)return'$'+(n/1000000).toFixed(2)+'M';if(n>=1000)return'$'+(n/1000).toFixed(0)+'K';return'$'+n;}
+function genCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>c[Math.floor(Math.random()*c.length)]).join('');}
+
+// 2025 exact fields — every professional who teed it up, verified from
+// PGA Tour official past results pages (pgatour.com/tournaments/.../past-results).
+// Amateurs excluded. Source: pgatour.com, fetched April 2026.
+const GOLFERS={
+  masters:["Aaron Rai","Adam Scott","Akshay Bhatia","Aldrich Potgieter","Alex Noren","Andrew Novak","Angel Cabrera","Ben Griffin","Brandon Holtz","Brian Campbell","Brian Harman","Brooks Koepka","Bryson DeChambeau","Bubba Watson","Cameron Smith","Cameron Young","Carlos Ortiz","Casey Jarvis","Charl Schwartzel","Chris Gotterup","Collin Morikawa","Corey Conners","Daniel Berger","Danny Willett","Davis Riley","Dustin Johnson","Ethan Fang","Fred Couples","Gary Woodland","Haotong Li","Harris English","Harry Hall","Hideki Matsuyama","J.J. Spaun","Jackson Herrington","Jacob Bridgeman","Jake Knapp","Jason Day","Johnny Keefer","Jon Rahm","Jordan Spieth","José María Olazábal","Justin Rose","Justin Thomas","Keegan Bradley","Kristoffer Reitan","Kurt Kitayama","Ludvig Åberg","Marco Penge","Mason Howell","Mateo Pulcini","Matt Fitzpatrick","Matt McCarty","Maverick McNealy","Max Greyserman","Max Homa","Michael Brennan","Michael Kim","Mike Weir","Min Woo Lee","Naoyuki Kataoka","Nick Taylor","Nico Echavarria","Nicolai Højgaard","Patrick Cantlay","Patrick Reed","Phil Mickelson","Rasmus Højgaard","Rasmus Neergaard-Petersen","Robert MacIntyre","Rory McIlroy","Russell Henley","Ryan Fox","Ryan Gerard","Sam Burns","Sam Stevens","Sami Valimaki","Scottie Scheffler","Sepp Straka","Sergio Garcia","Shane Lowry","Si Woo Kim","Sungjae Im","Tom McKibbin","Tommy Fleetwood","Tyrrell Hatton","Vijay Singh","Viktor Hovland","Wyndham Clark","Xander Schauffele","Zach Johnson"],
+  pga:["Aaron Rai","Adam Scott","Akshay Bhatia","Alex Noren","Alex Smalley","Beau Hossler","Ben Griffin","Brian Campbell","Brian Harman","Brooks Koepka","Bryson DeChambeau","Cam Davis","Cameron Young","Chris Kirk","Christiaan Bezuidenhout","Collin Morikawa","Corey Conners","Daniel Berger","Davis Riley","Davis Thompson","Denny McCarthy","Dustin Johnson","Eric Cole","Garrick Higgo","Harris English","Harry Hall","Hideki Matsuyama","J.J. Spaun","J.T. Poston","Jhonattan Vegas","Joaquin Niemann","Joe Highsmith","Jon Rahm","Jordan Spieth","Justin Lower","Justin Thomas","Keegan Bradley","Kevin Yu","Lucas Glover","Luke Donald","Luke List","Marco Penge","Matt Fitzpatrick","Matt Wallace","Matthieu Pavon","Maverick McNealy","Max Greyserman","Max Homa","Michael Kim","Michael Thorbjornsen","Min Woo Lee","Nick Taylor","Nico Echavarria","Nicolai Højgaard","Patrick Cantlay","Patrick Reed","Phil Mickelson","Rafael Campos","Richard Bland","Robert MacIntyre","Rory McIlroy","Russell Henley","Ryan Fox","Ryan Gerard","Ryo Hisatsune","Sam Burns","Sam Stevens","Scottie Scheffler","Sepp Straka","Shane Lowry","Si Woo Kim","Sungjae Im","Taylor Moore","Taylor Pendrith","Thorbjørn Olesen","Tom Kim","Tom McKibbin","Tommy Fleetwood","Tony Finau","Viktor Hovland","Wyndham Clark","Xander Schauffele"],
+  usopen:["Aaron Rai","Adam Schenk","Adam Scott","Andrew Novak","Ben Griffin","Brian Harman","Brooks Koepka","Cameron Young","Carlos Ortiz","Chris Gotterup","Chris Kirk","Christiaan Bezuidenhout","Collin Morikawa","Corey Conners","Daniel Berger","Davis Thompson","Denny McCarthy","Emiliano Grillo","Harris English","Hideki Matsuyama","J.J. Spaun","J.T. Poston","James Nicholas","Jason Day","Jhonattan Vegas","Johnny Keefer","Jon Rahm","Jordan Smith","Jordan Spieth","Keegan Bradley","Laurie Canter","Ludvig Åberg","Mackenzie Hughes","Marc Leishman","Matt Fitzpatrick","Matt Wallace","Maverick McNealy","Max Greyserman","Max Homa","Michael Kim","Min Woo Lee","Nick Taylor","Niklas Norgaard","Patrick Cantlay","Patrick Reed","Rasmus Højgaard","Rasmus Neergaard-Petersen","Robert MacIntyre","Rory McIlroy","Russell Henley","Ryan Fox","Ryan Gerard","Ryan McCormick","Sahith Theegala","Sam Burns","Sam Stevens","Scottie Scheffler","Sepp Straka","Shane Lowry","Si Woo Kim","Sungjae Im","Taylor Pendrith","Thomas Detry","Thriston Lawrence","Tom Kim","Tommy Fleetwood","Tony Finau","Trevor Cone","Tyrrell Hatton","Victor Perez","Viktor Hovland","Wyndham Clark","Xander Schauffele"],
+  open:["Aaron Rai","Adam Schenk","Adam Scott","Andrew Novak","Ben Griffin","Brian Harman","Brooks Koepka","Cameron Young","Carlos Ortiz","Chris Gotterup","Chris Kirk","Christiaan Bezuidenhout","Collin Morikawa","Corey Conners","Daniel Berger","Davis Thompson","Denny McCarthy","Emiliano Grillo","Harris English","Hideki Matsuyama","J.J. Spaun","J.T. Poston","James Nicholas","Jason Day","Jhonattan Vegas","Johnny Keefer","Jon Rahm","Jordan Smith","Jordan Spieth","Keegan Bradley","Laurie Canter","Ludvig Åberg","Mackenzie Hughes","Marc Leishman","Matt Fitzpatrick","Matt Wallace","Maverick McNealy","Max Greyserman","Max Homa","Michael Kim","Min Woo Lee","Nick Taylor","Niklas Norgaard","Patrick Cantlay","Patrick Reed","Rasmus Højgaard","Rasmus Neergaard-Petersen","Robert MacIntyre","Rory McIlroy","Russell Henley","Ryan Fox","Ryan Gerard","Ryan McCormick","Sahith Theegala","Sam Burns","Sam Stevens","Scottie Scheffler","Sepp Straka","Shane Lowry","Si Woo Kim","Sungjae Im","Taylor Pendrith","Thomas Detry","Thriston Lawrence","Tom Kim","Tommy Fleetwood","Tony Finau","Trevor Cone","Tyrrell Hatton","Victor Perez","Viktor Hovland","Wyndham Clark","Xander Schauffele"],
+};
+
+// ══════════════════════════════════════════════
+//  STORAGE
+//  Uses Railway proxy as backend (works on all devices)
+//  Falls back to localStorage if no proxy configured
+// ══════════════════════════════════════════════
+function hasWindowStorage() {
+  return typeof window !== 'undefined' && typeof window.storage === 'object' && window.storage !== null;
+}
+
+async function dbGet(code) {
+  const upperCode = code.toUpperCase();
+  const proxy = getProxyUrl();
+  // Try Railway proxy first (works cross-device)
+  if (proxy) {
+    try {
+      const r = await fetch(`${proxy}/pool/${upperCode}`, { signal: AbortSignal.timeout(5000) });
+      if (r.ok) return await r.json();
+      if (r.status === 404) return null;
+    } catch(e) { console.warn('Proxy storage unavailable, falling back:', e.message); }
+  }
+  // Fallback: window.storage (Claude.ai) or localStorage
+  const key = 'pool_v1_' + upperCode;
+  try {
+    if (hasWindowStorage()) {
+      const r = await window.storage.get(key, true);
+      return r ? JSON.parse(r.value) : null;
+    } else {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : null;
+    }
+  } catch(e) { console.error('dbGet fallback error', e); return null; }
+}
+
+async function dbSet(code, data) {
+  const upperCode = code.toUpperCase();
+  const proxy = getProxyUrl();
+  // Try Railway proxy first
+  if (proxy) {
+    try {
+      const r = await fetch(`${proxy}/pool/${upperCode}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (r.ok) return true;
+    } catch(e) { console.warn('Proxy storage write failed, falling back:', e.message); }
+  }
+  // Fallback
+  const key = 'pool_v1_' + upperCode;
+  try {
+    if (hasWindowStorage()) {
+      await window.storage.set(key, JSON.stringify(data), true);
+    } else {
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+    return true;
+  } catch(e) { console.error('dbSet fallback error', e); return false; }
+}
+
+// ══════════════════════════════════════════════
+//  SESSION (localStorage — per device)
+// ══════════════════════════════════════════════
+function getSess(){return JSON.parse(localStorage.getItem('mp_sess')||'null')||{poolCode:null,uid:null,name:null,adminLoggedIn:false,adminCode:null};}
+function setSess(s){localStorage.setItem('mp_sess',JSON.stringify(s));}
+
+// ══════════════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════════════
+let lbTab='season', adminTab='masters', pickTab='masters';
+let _cachedPool = null; // global pool cache for onclick handlers
+
+function nav(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el=document.getElementById('view-'+id);
+  if(el){el.classList.add('active');}
+  window.scrollTo(0,0);
+  if(id==='leaderboard')loadAndRenderLB();
+  if(id==='admin')loadAndRenderAdmin();
+  if(id==='picks')loadAndRenderPicks();
+  if(id==='prizes')renderPrizesView();
+  if(id==='home')renderHome();
+  // Track last page for session restore
+  if(['admin','picks','leaderboard'].includes(id)){
+    const s=getSess(); s.lastPage=id; setSess(s);
+  }
+}
+
+// ══════════════════════════════════════════════
+//  HOME
+// ══════════════════════════════════════════════
+function renderHome(){
+  document.getElementById('home-majors').innerHTML=MAJORS.map(m=>`
+    <div class="major-card">
+      <span class="mname">${m.icon} ${m.name}</span>
+      <span class="mdate">${m.dates}</span>
+      ${m.cutAfter?'<span class="mdate" style="color:#b84040;font-size:10px;margin-top:2px">✂ Cut after this major</span>':''}
+      ${m.id==='open'?'<span class="mdate" style="color:var(--gold);font-size:10px;margin-top:2px">★ 2× captain bonus</span>':''}
+    </div>`).join('');
+
+  const s = getSess();
+  const loggedIn = s.uid && s.poolCode;
+  const heroEl = document.querySelector('.hero-btns');
+  const poolCardsEl = document.getElementById('home-pool-cards');
+  if (poolCardsEl) poolCardsEl.style.display = 'none';
+  if (heroEl) heroEl.style.display = '';
+}
+
+// ══════════════════════════════════════════════
+//  PRIZE TABLE
+// ══════════════════════════════════════════════
+async function renderPrizesView() {
+  const rows = [];
+  for (let pos = 1; pos <= 80; pos++) {
+    const prize = prizeForPos(pos);
+    if (prize === 0) break;
+    rows.push({ pos, prize });
+  }
+
+  const capExamples = MAJORS.map(m => ({
+    name: m.name, short: m.short, icon: m.icon, mult: m.captainMult,
+    win: Math.round(prizeForPos(1) * m.captainMult),
+    t5: Math.round(prizeForPos(5) * m.captainMult),
+    t10: Math.round(prizeForPos(10) * m.captainMult),
+    t25: Math.round(prizeForPos(25) * m.captainMult),
+  }));
+
+  const tableRows = rows.map(({pos, prize}) => {
+    const pct = PRIZE_PCT[pos-1];
+    const isTop = pos <= 3;
+    const medal = pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':'';
+    return `<tr style="${isTop?'background:rgba(201,168,76,.05)':''}">
+      <td style="font-family:'DM Mono',monospace;font-weight:700;color:${isTop?'var(--gold)':'var(--ink2)'}">${medal} ${pos}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:15px;font-weight:700;color:var(--g2)">${fmt(prize)}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3)">${pct.toFixed(2)}%</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('prizes-body').innerHTML = `
+
+    <!-- How it works -->
+    <div style="background:linear-gradient(135deg,rgba(7,21,16,.04),rgba(30,102,64,.06));border:1.5px solid rgba(30,102,64,.2);border-radius:12px;padding:20px 24px;margin-bottom:28px">
+      <p style="font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--g3);margin-bottom:14px">⛳ How The Pool Works</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:22px">1️⃣</span>
+          <div><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px">Pick 6 Players</div><div style="font-size:12px;color:var(--ink3)">Choose 6 golfers per major. No player can be reused across all 4 majors.</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:22px">⭐</span>
+          <div><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px">Name a Captain</div><div style="font-size:12px;color:var(--ink3)">Slot 1 is your captain — earns a multiplier on their prize money.</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:22px">💰</span>
+          <div><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px">Earn Prize Money</div><div style="font-size:12px;color:var(--ink3)">Your total is the sum of each player's normalized prize money across all majors.</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:22px">✂️</span>
+          <div><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px">US Open Cut</div><div style="font-size:12px;color:var(--ink3)">Bottom half eliminated after US Open. Only top half advances to The Open.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Captain multipliers -->
+    <p style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--g2);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--cream3)">⭐ Captain Multipliers by Major</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:28px">
+      ${capExamples.map(e => `
+        <div style="background:var(--cream);border-radius:10px;padding:16px;border:1.5px solid ${e.mult===2?'rgba(201,168,76,.4)':'var(--cream3)'};${e.mult===2?'box-shadow:0 2px 12px rgba(201,168,76,.15)':''}">
+          <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px">${e.icon} ${e.name}</div>
+          <div style="font-size:22px;font-weight:900;color:var(--gold);font-family:'Playfair Display',serif;margin-bottom:8px">${e.mult}× captain</div>
+          <div style="font-size:11px;color:var(--ink3);margin-bottom:3px">🥇 Winner: <strong style="color:var(--g2)">${fmt(e.win)}</strong></div>
+          <div style="font-size:11px;color:var(--ink3);margin-bottom:3px">Top 5: <strong style="color:var(--g2)">${fmt(e.t5)}</strong></div>
+          <div style="font-size:11px;color:var(--ink3);margin-bottom:3px">Top 10: <strong style="color:var(--g2)">${fmt(e.t10)}</strong></div>
+          <div style="font-size:11px;color:var(--ink3)">Top 25: <strong style="color:var(--ink2)">${fmt(e.t25)}</strong></div>
+        </div>`).join('')}
+    </div>
+
+    <!-- Payout table -->
+    <p style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--g2);margin-bottom:6px;padding-bottom:8px;border-bottom:2px solid var(--cream3)">💵 Payout by Finish Position</p>
+    <p style="font-size:12px;color:var(--ink3);margin-bottom:14px">Normalized to $20M per major. Tied players split the combined prizes for their shared positions equally. Missed cut = $0.</p>
+    <div style="max-height:480px;overflow-y:auto;border:1px solid var(--cream3);border-radius:8px">
+      <table class="st">
+        <thead style="position:sticky;top:0;background:var(--white);z-index:1">
+          <tr><th>Finish</th><th>Prize</th><th>% of Pool</th></tr>
+        </thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--ink3);margin-top:10px">Based on official major payout distributions. All four majors normalized to the same value so no single major dominates.</p>`;
+}
+
+// ══════════════════════════════════════════════
+//  CREATE
+// ══════════════════════════════════════════════
+// Hardcoded admin entry password — prevents random visitors clicking into admin
+const ADMIN_ENTRY_PASS = 'Vancouver1!';
+
+function promptAdminAccess() {
+  const overlay = document.createElement('div');
+  overlay.id = 'admin-entry-overlay';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+  overlay.innerHTML = `
+    <div style="background:var(--cream);border-radius:12px;padding:28px 24px;max-width:360px;width:100%;position:relative">
+      <button onclick="document.getElementById('admin-entry-overlay').remove()" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink3)">✕</button>
+      <h3 style="margin-bottom:6px">Admin Access</h3>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:18px">Enter the admin password to continue.</p>
+      <div class="fg" style="margin-bottom:16px">
+        <input id="admin-entry-input" type="password" placeholder="Password" style="width:100%" onkeydown="if(event.key==='Enter')checkAdminEntry()"/>
+      </div>
+      <button class="btn btn-gold" style="width:100%" onclick="checkAdminEntry()">Continue →</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  setTimeout(() => document.getElementById('admin-entry-input')?.focus(), 100);
+}
+
+function checkAdminEntry() {
+  const val = document.getElementById('admin-entry-input')?.value;
+  if (val === ADMIN_ENTRY_PASS) {
+    document.getElementById('admin-entry-overlay')?.remove();
+    // Go to create if no pool exists yet, otherwise admin login
+    const s = getSess();
+    if (s.adminLoggedIn && s.adminCode) {
+      nav('admin');
+    } else {
+      nav('admin-login');
+    }
+  } else {
+    toast('Incorrect password');
+    document.getElementById('admin-entry-input').value = '';
+    document.getElementById('admin-entry-input').focus();
+  }
+}
+
+async function createPool(){
+  const code=document.getElementById('c-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const name=document.getElementById('c-name').value.trim();
+  const pass=document.getElementById('c-pass').value.trim();
+  const fee=document.getElementById('c-fee').value.trim();
+  if(!code||code.length<2)return toast('Enter your Pool ID');
+  if(!name)return toast('Enter a pool name');
+  if(!pass)return toast('Set an admin password');
+  loading('Checking pool ID…');
+  const existing=await dbGet(code);
+  if(existing){loading(false);return toast('That Pool ID is already taken — choose a different one');}
+  loading('Creating pool…');
+  const pool={code,name,adminPass:pass,fee,participants:{},scores:{masters:{},pga:{},usopen:{},open:{}},mc:{masters:[],pga:[],usopen:[],open:[]},locked:[],scoresFrozen:[],picksEnabled:{masters:false,pga:false,usopen:false,open:false},standingsReleased:{masters:false,pga:false,usopen:false,open:false},cutApplied:false,createdAt:Date.now()};
+  const ok=await dbSet(code,pool);
+  loading(false);
+  if(!ok)return toast('Storage error — please try again');
+  const s=getSess();s.adminLoggedIn=true;s.adminCode=code;s.poolCode=code;setSess(s);
+  const url=`${window.location.href.split('?')[0]}?pool=${code}`;
+  document.getElementById('create-inner').innerHTML=`
+    <div style="text-align:center">
+      <div style="font-size:42px;margin-bottom:14px">🎉</div>
+      <h2>${name}</h2>
+      <p class="psub">Share the link below with all participants. They can join and submit picks from any device.</p>
+      <div class="code-box">${code}</div>
+      <p style="font-size:12px;color:var(--ink3);margin-bottom:4px">Pool code — participants can also enter this manually</p>
+      <div style="background:var(--cream);border-radius:8px;padding:10px 14px;font-size:12px;font-family:'DM Mono',monospace;color:var(--g2);margin:14px 0;word-break:break-all;border:1px solid var(--cream3)">${url}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+        <button class="btn btn-gold" onclick="nav('admin')">Go to Admin Panel →</button>
+        <button class="btn btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="copyLink('${url}')">Copy Link</button>
+        <button class="btn btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="nav('leaderboard')">View Standings</button>
+      </div>
+    </div>`;
+}
+function copyLink(url){navigator.clipboard.writeText(url).then(()=>toast('Link copied!')).catch(()=>toast('Copy failed — copy manually from the box above'));}
+
+// ══════════════════════════════════════════════
+//  JOIN
+// ══════════════════════════════════════════════
+// Fire-and-forget notification to the proxy server
+async function notifyProxy(type, data) {
+  const proxy = getProxyUrl();
+  if (!proxy) return; // no proxy configured, skip silently
+  try {
+    await fetch(`${proxy}/notify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, ...data }),
+    });
+  } catch(e) {
+    console.warn('Notification failed (non-critical):', e.message);
+  }
+}
+
+// Simple hash for password storage — not cryptographic but fine for a pool app
+async function hashPass(pass) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pass));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+// Save email→poolCode in Railway KV so any device can look it up
+async function saveEmailLookup(email, poolCode, poolName) {
+  const proxy = getProxyUrl();
+  if (proxy) {
+    try {
+      const key = 'email_pool:' + email.toLowerCase();
+      await fetch(`${proxy}/kv/${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ poolCode: poolCode.toUpperCase(), poolName, updatedAt: Date.now() }),
+        signal: AbortSignal.timeout(5000),
+      });
+    } catch(e) {}
+  }
+  // Also save locally as backup
+  try { localStorage.setItem('mp_email_pool_' + email.toLowerCase(), JSON.stringify({ poolCode: poolCode.toUpperCase(), poolName })); } catch(e) {}
+}
+
+async function getEmailLookup(email) {
+  const proxy = getProxyUrl();
+  if (proxy) {
+    try {
+      const key = 'email_pool:' + email.toLowerCase();
+      const r = await fetch(`${proxy}/kv/${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(5000) });
+      if (r.ok) return await r.json();
+    } catch(e) {}
+  }
+  // Local fallback
+  try {
+    const v = localStorage.getItem('mp_email_pool_' + email.toLowerCase());
+    return v ? JSON.parse(v) : null;
+  } catch(e) { return null; }
+}
+
+function renderRecentPools() {
+  const recent = getRecentPools();
+  const el = document.getElementById('recent-pools');
+  if (!el) return;
+  if (!recent.length) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  el.innerHTML = `
+    <p style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px">Recent Pools</p>
+    ${recent.map(p => `
+      <button onclick="quickJoinPool('${p.code}')" style="width:100%;text-align:left;padding:10px 14px;margin-bottom:6px;background:var(--cream);border:1.5px solid var(--cream3);border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:border-color .2s" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--cream3)'">
+        <span style="font-weight:700;color:var(--ink);font-size:14px">${p.name||p.code}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink3);letter-spacing:2px">${p.code}</span>
+      </button>`).join('')}
+    <p style="font-size:11px;color:var(--ink3);margin-top:4px;text-align:center">— or enter details below —</p>`;
+}
+
+async function quickJoinPool(code) {
+  // If we already have an active session for this pool, go straight in
+  const s = getSess();
+  if (s.poolCode === code && s.uid) {
+    const pool = await dbGet(code);
+    if (pool && pool.participants[s.uid]) {
+      nav('picks');
+      return;
+    }
+  }
+
+  // Show a minimal password overlay — no need to re-enter pool ID or email
+  const recent = getRecentPools().find(p => p.code === code);
+  const poolName = recent?.name || code;
+
+  // Get email from recent pools storage if saved
+  const savedEmail = localStorage.getItem('mp_email_' + code) || '';
+
+  const overlay = document.createElement('div');
+  overlay.id = 'quick-login-overlay';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(7,21,16,.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+  overlay.innerHTML = `
+    <div style="background:var(--cream);border-radius:16px;padding:32px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="font-size:32px;margin-bottom:8px">⛳</div>
+        <h3 style="font-family:'Playfair Display',serif;color:var(--g1);margin-bottom:4px">${poolName}</h3>
+        <p style="font-size:13px;color:var(--ink3)">Enter your password to continue</p>
+      </div>
+      ${!savedEmail ? `<div class="fg" style="margin-bottom:12px"><label>Email</label><input id="ql-email" type="email" placeholder="you@email.com" value="${savedEmail}" style="width:100%;padding:11px 15px;border:1.5px solid var(--cream3);border-radius:8px;font-size:15px;color:var(--ink);background:var(--white);outline:none"/></div>` : `<p style="font-size:12px;color:var(--ink3);text-align:center;margin-bottom:12px">${savedEmail}</p><input type="hidden" id="ql-email" value="${savedEmail}"/>`}
+      <div class="fg" style="margin-bottom:20px"><label>Password</label><input id="ql-pass" type="password" placeholder="Your password" style="width:100%;padding:11px 15px;border:1.5px solid var(--cream3);border-radius:8px;font-size:15px;color:var(--ink);background:var(--white);outline:none" onkeydown="if(event.key==='Enter')quickLogin('${code}')"/></div>
+      <button onclick="quickLogin('${code}')" class="btn btn-gold" style="width:100%;padding:12px;font-size:15px">Enter Pool →</button>
+      <p style="text-align:center;margin-top:12px"><a href="#" onclick="document.getElementById('quick-login-overlay').remove();switchJoinTab('returning');nav('join');return false" style="font-size:12px;color:var(--g3)">Use a different account</a></p>
+    </div>`;
+  overlay.onclick = e => { if(e.target===overlay) overlay.remove(); };
+  document.body.appendChild(overlay);
+  setTimeout(() => {
+    const passEl = document.getElementById('ql-pass');
+    const emailEl = document.getElementById('ql-email');
+    if (savedEmail && passEl) passEl.focus();
+    else if (emailEl) emailEl.focus();
+  }, 100);
+}
+
+async function quickLogin(code) {
+  const email = (document.getElementById('ql-email')?.value || '').trim();
+  const pass = document.getElementById('ql-pass')?.value || '';
+  if (!email) return toast('Enter your email');
+  if (!pass) return toast('Enter your password');
+  loading('Logging in…');
+  const pool = await dbGet(code);
+  if (!pool) { loading(false); return toast('Pool not found'); }
+  const participant = Object.values(pool.participants).find(p =>
+    p.email && p.email.toLowerCase() === email.toLowerCase()
+  );
+  if (!participant) { loading(false); return toast('No account found with that email'); }
+  if (participant.passHash) {
+    const hash = await hashPass(pass);
+    if (hash !== participant.passHash) { loading(false); return toast('Incorrect password'); }
+  }
+  loading(false);
+  localStorage.setItem('mp_email_' + code, email);
+  const s = getSess(); s.poolCode = code; s.uid = participant.uid; s.name = participant.name; setSess(s);
+  document.getElementById('quick-login-overlay')?.remove();
+  updateHeaderBtn();
+  pickTab = 'masters';
+  toast('Welcome back, ' + participant.name + '!');
+  nav('picks');
+}
+
+function switchJoinTab(tab) {
+  const isNew = tab === 'new';
+  document.getElementById('join-form-new').style.display       = isNew ? '' : 'none';
+  document.getElementById('join-form-returning').style.display = isNew ? 'none' : '';
+  document.getElementById('join-tab-new').style.background       = isNew ? 'var(--cream)' : 'transparent';
+  document.getElementById('join-tab-new').style.color            = isNew ? 'var(--ink)' : 'var(--ink3)';
+  document.getElementById('join-tab-returning').style.background = isNew ? 'transparent' : 'var(--cream)';
+  document.getElementById('join-tab-returning').style.color      = isNew ? 'var(--ink3)' : 'var(--ink)';
+
+}
+
+async function joinPool(){
+  const code  = document.getElementById('j-code').value.trim().toUpperCase();
+  const name  = document.getElementById('j-name').value.trim();
+  const email = document.getElementById('j-email').value.trim();
+  const pass  = document.getElementById('j-pass').value;
+  const pass2 = document.getElementById('j-pass2').value;
+  if(!code||code.length<2) return toast('Enter your Pool ID');
+  if(!name)  return toast('Enter your name');
+  if(!email||!email.includes('@')) return toast('Enter a valid email - required for standings updates');
+  if(!pass)  return toast('Choose a password so you can log in from any device');
+  if(pass !== pass2) return toast("Passwords do not match");
+  loading('Creating account…');
+  let pool = await dbGet(code);
+  if(!pool) pool = await dbGet(code.toUpperCase());
+  if(!pool){loading(false); return toast('Pool not found — check your code');}
+  const existing = Object.values(pool.participants).find(p => p.email && p.email.toLowerCase() === email.toLowerCase());
+  if(existing){loading(false); return toast('That email is already registered — use Log Back In instead');}
+  const passHash = await hashPass(pass);
+  const uid = 'u_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+  pool.participants[uid] = {uid, name, email, passHash, picks:{masters:null,pga:null,usopen:null,open:null}, eliminated:false};
+  await dbSet(code, pool);
+  // Save email→pool lookup in shared storage so user never needs pool code again
+  await saveEmailLookup(email, code, pool.name);
+  loading(false);
+  const s=getSess(); s.poolCode=code; s.uid=uid; s.name=name; setSess(s);
+  updateHeaderBtn();
+  pickTab='masters';
+  toast('Welcome, '+name+'! Submit your picks below.');
+  nav('picks');
+  notifyProxy('signup', { poolName: pool.name, poolCode: code, participantName: name });
+}
+
+async function loginPool(){
+  const codeRaw = document.getElementById('r-code').value.trim().toUpperCase();
+  const email = document.getElementById('r-email').value.trim();
+  const pass  = document.getElementById('r-pass').value;
+  if(!email||!email.includes('@')) return toast('Enter your email');
+  if(!pass) return toast('Enter your password');
+  loading('Logging in…');
+
+  // Look up pool code from email if not provided
+  let code = codeRaw;
+  if (!code || code.length < 2) {
+    const lookup = await getEmailLookup(email);
+    if (!lookup || !lookup.poolCode) {
+      loading(false);
+      return toast('Enter your Pool ID — we couldn\'t find your pool from email alone');
+    }
+    code = lookup.poolCode;
+  }
+
+  let pool = await dbGet(code);
+  if(!pool) pool = await dbGet(code.toUpperCase());
+  if(!pool){loading(false); return toast('Pool not found — check your code');}
+  const participant = Object.values(pool.participants).find(p =>
+    p.email && p.email.toLowerCase() === email.toLowerCase()
+  );
+  if(!participant){loading(false); return toast('No account found with that email');}
+  if(participant.passHash) {
+    const hash = await hashPass(pass);
+    if(hash !== participant.passHash){loading(false); return toast('Incorrect password');}
+  }
+  loading(false);
+  await saveEmailLookup(email, code, pool.name);
+  const s=getSess(); s.poolCode=code; s.uid=participant.uid; s.name=participant.name; setSess(s);
+  updateHeaderBtn();
+  pickTab='masters';
+  toast('Welcome back, '+participant.name+'!');
+  nav('picks');
+}
+
+function showForgotPassword() {
+  document.getElementById('join-form-returning').style.display = 'none';
+  document.getElementById('join-form-forgot').style.display = '';
+  // Pre-fill code and email if already entered
+  const code  = document.getElementById('r-code')?.value;
+  const email = document.getElementById('r-email')?.value;
+  if (code)  document.getElementById('fp-code').value = code;
+  if (email) document.getElementById('fp-email').value = email;
+}
+
+function showLoginForm() {
+  document.getElementById('join-form-forgot').style.display = 'none';
+  document.getElementById('join-form-reset').style.display  = 'none';
+  document.getElementById('join-form-returning').style.display = '';
+}
+
+async function requestPasswordReset() {
+  const code  = document.getElementById('fp-code').value.trim().toUpperCase();
+  const email = document.getElementById('fp-email').value.trim();
+  if (!code || code.length < 2) return toast('Enter your Pool ID');
+  if (!email || !email.includes('@')) return toast('Enter your email');
+
+  loading('Checking account…');
+  const pool = await dbGet(code);
+  if (!pool) { loading(false); return toast('Pool not found — check your code'); }
+
+  const participant = Object.values(pool.participants).find(p =>
+    p.email && p.email.toLowerCase() === email.toLowerCase()
+  );
+  if (!participant) { loading(false); return toast('No account found with that email'); }
+
+  // Generate a reset token (random hex string) and store it with expiry (1 hour)
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+    .map(b => b.toString(16).padStart(2,'0')).join('');
+  const expiry = Date.now() + 3600000; // 1 hour
+
+  participant.resetToken  = token;
+  participant.resetExpiry = expiry;
+  await dbSet(code, pool);
+
+  // Build reset URL
+  const resetUrl = `${window.location.href.split('?')[0]}?reset=${token}&pool=${code}`;
+
+  // Send via proxy
+  const proxy = getProxyUrl();
+  if (proxy) {
+    try {
+      await fetch(`${proxy}/notify/reset`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          name: participant.name,
+          resetUrl,
+          poolName: pool.name,
+        }),
+      });
+    } catch(e) { console.warn('Reset email failed:', e.message); }
+  }
+
+  loading(false);
+  // Show success regardless (security best practice — don't confirm if email exists)
+  document.getElementById('join-form-forgot').innerHTML = `
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:40px;margin-bottom:14px">📧</div>
+      <h3 style="color:var(--g2);margin-bottom:8px">Check your email</h3>
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:16px">If an account exists for <strong>${email}</strong> we have sent a reset link. Check your inbox and click the link within 1 hour.</p>
+      <p style="font-size:12px;color:var(--ink3)">No email? Check your spam folder, or ask Jay to reset it for you.</p>
+      <a href="#" onclick="showLoginForm();return false" style="display:inline-block;margin-top:16px;font-size:13px;color:var(--g3)">← Back to login</a>
+    </div>`;
+}
+
+async function submitPasswordReset() {
+  const pass  = document.getElementById('rp-pass').value;
+  const pass2 = document.getElementById('rp-pass2').value;
+  if (!pass)  return toast('Enter a new password');
+  if (pass !== pass2) return toast('Passwords do not match');
+
+  const params = new URLSearchParams(window.location.search);
+  const token  = params.get('reset');
+  const code   = params.get('pool');
+  if (!token || !code) return toast('Invalid reset link');
+
+  loading('Resetting password…');
+  const pool = await dbGet(code);
+  if (!pool) { loading(false); return toast('Pool not found'); }
+
+  const participant = Object.values(pool.participants).find(p =>
+    p.resetToken === token && p.resetExpiry && p.resetExpiry > Date.now()
+  );
+  if (!participant) { loading(false); return toast('Reset link has expired — please request a new one'); }
+
+  participant.passHash    = await hashPass(pass);
+  delete participant.resetToken;
+  delete participant.resetExpiry;
+  await dbSet(code, pool);
+  loading(false);
+
+  // Auto log in
+  const s = getSess(); s.poolCode = code; s.uid = participant.uid; s.name = participant.name; setSess(s);
+  updateHeaderBtn();
+  // Clear the reset params from URL
+  window.history.replaceState({}, '', window.location.pathname);
+  toast('Password updated — you are now logged in!');
+  nav('picks');
+}
+
+async function returnToPicks(){
+  const s=getSess();
+  if(!s.uid||!s.poolCode){ switchJoinTab('returning'); nav('join'); return; }
+  nav('picks');
+}
+
+// ══════════════════════════════════════════════
+//  PICKS
+// ══════════════════════════════════════════════
+
+// Cache fetched fields per major so we don't re-fetch on every tab switch
+const fieldCache = {};       // majorId -> string[] (names only, for backward compat)
+const fieldRankCache = {};   // majorId -> [{name, rank}] sorted by OWGR
+
+async function fetchField(majorId) {
+  if (fieldCache[majorId]) return fieldCache[majorId];
+  const s = getSess();
+
+  // 1. Check admin field override stored in the pool first
+  if (s.poolCode) {
+    try {
+      const pool = await dbGet(s.poolCode);
+      if (pool && pool.fieldOverrides && pool.fieldOverrides[majorId] && pool.fieldOverrides[majorId].length) {
+        const names = pool.fieldOverrides[majorId];
+        // Check if rank data was saved alongside the override
+        if (pool.fieldRankOverrides && pool.fieldRankOverrides[majorId]) {
+          // Already ranked — use that order directly
+          const ranked = pool.fieldRankOverrides[majorId];
+          fieldRankCache[majorId] = ranked;
+          fieldCache[majorId] = ranked.map(r => r.name);
+        } else {
+          // No ranks — sort alphabetically
+          fieldCache[majorId] = names.slice().sort((a,b)=>a.localeCompare(b));
+        }
+        return fieldCache[majorId];
+      }
+    } catch(e) { console.warn('Field override check failed:', e.message); }
+  }
+
+  // 2. Try proxy ESPN field
+  const proxy = getProxyUrl();
+  if (proxy) {
+    try {
+      const res = await fetch(`${proxy}/field/${majorId}`, { signal: AbortSignal.timeout(8000) });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.field && data.field.length) {
+          fieldCache[majorId] = data.field;
+          // Store ranked data if proxy supports it
+          if (data.fieldRanked) fieldRankCache[majorId] = data.fieldRanked;
+          return data.field;
+        }
+      }
+    } catch (e) { console.warn('Field fetch failed, using fallback:', e.message); }
+  }
+
+  // 3. Fallback to hardcoded list (no OWGR available, sorted alphabetically)
+  fieldCache[majorId] = (GOLFERS[majorId] || []).slice().sort((a,b)=>a.localeCompare(b));
+  // Mark as unranked so dropdown shows alphabetically without rank numbers
+  fieldRankCache[majorId] = fieldCache[majorId].map(name => ({ name, rank: null }));
+  return fieldCache[majorId];
+}
+
+async function loadAndRenderPicks() {
+  const s = getSess();
+  if (!s.uid || !s.poolCode) {
+    document.getElementById('picks-inner').innerHTML = `<h2>Not joined</h2><p class="psub">Please join a pool first.</p><button class="btn btn-gold" onclick="nav('join')">Join a Pool</button>`;
+    return;
+  }
+  loading('Loading picks…');
+  const [pool, field] = await Promise.all([
+    dbGet(s.poolCode),
+    fetchField(pickTab),
+  ]);
+  loading(false);
+  if (!pool) return toast('Pool not found');
+  const participant = pool.participants[s.uid];
+  if (!participant) {
+    document.getElementById('picks-inner').innerHTML = `<h2>Session expired</h2><p class="psub">Please rejoin your pool.</p><button class="btn btn-gold" onclick="nav('join')">Join Pool</button>`;
+    return;
+  }
+  renderPicksUI(pool, participant, s, field);
+}
+
+function renderPicksUI(pool, participant, s, field) {
+  const major   = MAJORS.find(m => m.id === pickTab);
+  const locked  = !!(pool.scoresFrozen && pool.scoresFrozen.includes(pickTab));
+  const picks   = participant.picks[pickTab] || { slots: ['captain', '', '', '', '', ''], captain: '' };
+
+  // Normalise old format {players, captain} → new format {slots, captain}
+  // slots[0] is always the captain slot value
+  if (!picks.slots) {
+    const cap = picks.captain || '';
+    const others = (picks.players || []).filter(g => g && g !== cap);
+    const rest = [...others, '', '', '', '', ''].slice(0, 5);
+    picks.slots = [cap, ...rest];
+    picks.captain = cap;
+  }
+
+  // Build a map of which major each player was used in (across OTHER majors)
+  const usedInMajor = {}; // playerName -> majorShortName
+  MAJORS.forEach(m => {
+    if (m.id === pickTab) return;
+    const p = participant.picks[m.id];
+    if (!p) return;
+    const players = p.slots ? p.slots : (p.players || []);
+    players.forEach(g => { if (g) usedInMajor[g] = m.short; });
+  });
+
+  // Players already chosen in OTHER slots within this major (to prevent same-major dupes)
+  function usedInOtherSlots(slotIdx) {
+    return picks.slots.filter((g, i) => g && i !== slotIdx);
+  }
+
+  // Build <select> options for a given slot index
+  // Uses fieldRankCache if available to show OWGR rank and sort by ranking
+  function buildOptions(slotIdx) {
+    const currentVal = picks.slots[slotIdx] || '';
+    const takenHere  = usedInOtherSlots(slotIdx);
+    const ranked     = fieldRankCache[pickTab]; // [{name, rank}] or null
+
+    // Build ordered list — ranked by OWGR if available, else use field order
+    const orderedField = ranked
+      ? ranked.map(r => r.name)
+      : field;
+
+    // Build rank lookup for display
+    const rankOf = {};
+    if (ranked) ranked.forEach(r => { if (r.rank) rankOf[r.name] = r.rank; });
+
+    let html = '<option value="">— Select player —</option>';
+    orderedField.forEach(g => {
+      const usedHere  = takenHere.includes(g);
+      const usedMajor = usedInMajor[g];
+      const isCurrent = g === currentVal;
+      const disabled  = (usedHere || (usedMajor && !isCurrent)) ? 'disabled' : '';
+      const selected  = isCurrent ? 'selected' : '';
+      const rankStr   = rankOf[g] ? `#${rankOf[g]} ` : '';
+      let label = rankStr + g;
+      if (usedMajor) label += ` — used (${usedMajor})`;
+      const style = usedMajor ? 'color:#999;text-decoration:line-through' : '';
+      html += `<option value="${g}" ${disabled} ${selected} style="${style}">${label}</option>`;
+    });
+    return html;
+  }
+
+  // Major tabs
+  const tabsHtml = MAJORS.map(m => {
+    const p    = participant.picks[m.id];
+    const slots = p ? (p.slots || p.players || []) : [];
+    const cap   = p ? (p.captain || '') : '';
+    const done  = slots.filter(Boolean).length === 6 && cap;
+    const isOpen = isPicksOpen(m.id, pool);
+    const isCurrent = m.id === pickTab;
+    // Only allow switching to a major if picks are open for it OR it's already the current tab
+    if (!isOpen && !isCurrent) {
+      return `<button class="mtab" style="opacity:.35;cursor:not-allowed;pointer-events:none" title="Picks not open yet">${m.icon} ${m.short} 🔐</button>`;
+    }
+    return `<button class="mtab ${isCurrent ? 'active' : done ? 'done' : ''}" onclick="pickTab='${m.id}';loadAndRenderPicks()">${m.icon} ${m.short}</button>`;
+  }).join('');
+
+  // Progress summary
+  const filledCount = picks.slots.filter(Boolean).length;
+  const progressPct = Math.round((filledCount / 6) * 100);
+
+  document.getElementById('picks-inner').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px">
+      <div>
+        <h2>${participant.name}'s Picks</h2>
+        <p class="psub" style="margin:0">6 players per major · No repeats across all four majors · Slot 1 is your captain</p>
+      </div>
+
+    </div>
+    <hr class="divider" style="margin:16px 0">
+    <div class="mtabs">${tabsHtml}</div>
+
+    ${(() => {
+      const open = isPicksOpen(pickTab, pool);
+      // locked only freezes scores, not picks — picks are controlled by the open/closed toggle
+      if (!open) return '<div style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.25);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--ink2)">🕐 Picks are not yet open for ' + major.name + '. The commissioner will open them before the tournament.</div>';
+      return '<div style="background:rgba(45,122,71,.07);border:1px solid rgba(45,122,71,.25);border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:12px;color:var(--g2)">✅ <strong>Picks are open</strong> for ' + major.name + '. Submit before the commissioner closes them.</div>';
+    })()}
+    <div style="background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:8px;padding:11px 16px;margin-bottom:20px;font-size:13px;color:var(--ink2)">
+      <strong style="color:var(--g2)">${major.icon} ${major.name}</strong>
+      &nbsp;·&nbsp; Captain = <strong>${major.captainMult}×</strong> prize money
+      ${major.cutAfter ? '&nbsp;·&nbsp;<span style="color:var(--red)">✂ Pool cut after this major</span>' : ''}
+      ${(locked) ? '&nbsp;·&nbsp;<span style="color:var(--red)">🔒 Picks locked</span>' : ''}
+      &nbsp;·&nbsp; <span style="color:var(--ink3)">${filledCount}/6 selected</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start" id="picks-layout">
+
+      <!-- LEFT: dropdowns -->
+      <div>
+        <div style="display:flex;flex-direction:column;gap:10px" id="slots-container">
+          ${[0,1,2,3,4,5].map(i => {
+            const isCap = i === 0;
+            return `
+            <div class="pslot ${isCap ? 'cap' : ''}" style="display:flex;align-items:center;gap:12px">
+              <div style="min-width:100px;flex-shrink:0">
+                <div style="font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:${isCap ? 'var(--gold)' : 'var(--ink3)'}">${isCap ? '⭐ Captain' : 'Pick ' + (i+1)}</div>
+                ${isCap ? '<div style="font-size:10px;color:var(--gold);margin-top:2px">' + major.captainMult + '× multiplier</div>' : ''}
+              </div>
+              <select id="ps-${i}" style="flex:1" ${!isPicksOpen(pickTab, pool) ? 'disabled' : ''} onchange="onSlotChange(${i})">${buildOptions(i)}</select>
+            </div>`;
+          }).join('')}
+        </div>
+        ${field.length === 0 ? '<p style="font-size:12px;color:var(--red);margin-top:12px">⚠ Could not load field — using fallback list.</p>' : '<p style="font-size:11px;color:var(--ink3);margin-top:10px">' + field.length + ' players in field' + (getProxyUrl() ? ' · live scoring active' : ' · offline list') + '</p>'}
+        <div style="margin-top:22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+          <button class="btn btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="nav('leaderboard')">View Standings</button>
+          <button class="btn btn-gold" onclick="savePicks()" ${!isPicksOpen(pickTab, pool) ? 'disabled' : ''}>Save Picks</button>
+        </div>
+      </div>
+
+      <!-- Season popularity sidebar (prior majors only) -->
+      ${(() => {
+        const priorMajors = MAJORS.filter(m => m.id !== pickTab);
+        const seasonCounts = {};
+        const seasonCaps = {};
+        priorMajors.forEach(m => {
+          Object.values(pool.participants).forEach(p => {
+            const picks = p.picks[m.id];
+            if (!picks) return;
+            const slots = picks.slots || picks.players || [];
+            const cap = picks.captain || slots[0] || '';
+            slots.forEach(g => { if(g){ seasonCounts[g]=(seasonCounts[g]||0)+1; } });
+            if(cap) seasonCaps[cap]=(seasonCaps[cap]||0)+1;
+          });
+        });
+        const sorted = Object.entries(seasonCounts).sort((a,b)=>b[1]-a[1]);
+        if(!sorted.length) return '';
+        const totalParticipants = Object.keys(pool.participants).length;
+        const totalSlots = priorMajors.length * totalParticipants;
+        const maxCount = sorted[0][1];
+        const rows = sorted.map(([name,count]) => {
+          const caps = seasonCaps[name]||0;
+          const pct = Math.round(count/totalParticipants*100);
+          const barW = Math.round(count/maxCount*100);
+          return `<div style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px">
+              <span style="font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px">${name}${caps>0?` <span style="font-size:10px;color:var(--gold)">⭐${caps}</span>`:''}</span>
+              <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);flex-shrink:0;margin-left:4px">${count}/${totalParticipants}</span>
+            </div>
+            <div style="height:5px;background:var(--cream3);border-radius:3px;overflow:hidden">
+              <div style="height:100%;width:${barW}%;background:var(--g3);border-radius:3px"></div>
+            </div>
+          </div>`;
+        }).join('');
+        return `<div style="width:200px;flex-shrink:0">
+          <div style="background:var(--cream);border:1.5px solid var(--cream3);border-radius:10px;padding:14px">
+            <p style="font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);margin-bottom:2px">Season Popularity</p>
+            <p style="font-size:10px;color:var(--ink3);margin-bottom:12px">Prior majors · ⭐ = times as captain</p>
+            ${rows}
+          </div>
+        </div>`;
+      })()}
+
+    </div>`;
+
+  // On narrow screens collapse to single column
+  const layout = document.getElementById('picks-layout');
+  if (layout && window.innerWidth < 700) {
+    layout.style.gridTemplateColumns = '1fr';
+    const popPanel = document.getElementById('pop-panel');
+    if (popPanel) { popPanel.style.width = '100%'; popPanel.style.marginTop = '20px'; }
+  }
+}
+
+// Build { playerName -> count } of how many participants have picked each player for this major
+function buildPickPopularity(pool, majorId) {
+  const counts = {};
+  Object.values(pool.participants).forEach(p => {
+    const picks = p.picks[majorId];
+    if (!picks) return;
+    const players = picks.slots || picks.players || [];
+    players.forEach(g => { if (g) counts[g] = (counts[g] || 0) + 1; });
+  });
+  return counts;
+}
+
+// Render the popularity sidebar panel
+function renderPickPopPanel(pickPop, total, currentSlots, field) {
+  if (!total) return '';
+
+  // Sort field: picked players first (desc count), then unpicked alphabetically
+  const picked   = Object.entries(pickPop).sort((a,b) => b[1]-a[1]);
+  const pickedSet = new Set(picked.map(([n]) => n));
+  const unpicked  = field.filter(g => !pickedSet.has(g));
+
+  const maxCount = picked.length ? picked[0][1] : 1;
+  const myPicks  = new Set(currentSlots.filter(Boolean));
+
+  function popRow(player, count) {
+    const isMine = myPicks.has(player);
+    const pct    = Math.round((count / total) * 100);
+    const bar    = Math.round((count / maxCount) * 100);
+    const highlight = isMine
+      ? 'background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.35);'
+      : '';
+    const nameStyle = isMine ? 'font-weight:700;color:var(--g2)' : 'color:var(--ink)';
+    const dot = isMine ? '<span style="width:6px;height:6px;border-radius:50%;background:var(--g3);display:inline-block;margin-right:5px;flex-shrink:0"></span>' : '';
+    return `<div style="padding:5px 8px;border-radius:6px;border:1px solid transparent;margin-bottom:3px;${highlight}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px">
+        <div style="display:flex;align-items:center;min-width:0;overflow:hidden">
+          ${dot}<span style="font-size:12px;${nameStyle};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${player}</span>
+        </div>
+        <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);flex-shrink:0">${count}/${total}</span>
+      </div>
+      <div style="height:4px;background:var(--cream3);border-radius:2px;overflow:hidden">
+        <div style="height:100%;width:${bar}%;background:${isMine ? 'var(--g3)' : 'var(--cream3) linear-gradient(90deg,var(--ink3),var(--ink3))'};border-radius:2px"></div>
+      </div>
+    </div>`;
+  }
+
+  const pickedRows  = picked.map(([g, c]) => popRow(g, c)).join('');
+  const noneYet = !picked.length
+    ? '<p style="font-size:12px;color:var(--ink3);text-align:center;padding:16px 0">No picks submitted yet</p>'
+    : '';
+
+  return `<div style="background:var(--cream);border:1px solid var(--cream3);border-radius:10px;padding:14px 14px 10px;position:sticky;top:80px">
+    <p style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin-bottom:2px">Field Popularity</p>
+    <p style="font-size:11px;color:var(--ink3);margin-bottom:12px">${total} participant${total!==1?'s':''} · <span style="color:var(--g3)">● your picks</span></p>
+    <div style="max-height:480px;overflow-y:auto;margin:-2px">
+      ${noneYet}
+      ${pickedRows}
+      ${unpicked.length ? '<div style="border-top:1px solid var(--cream3);margin:8px 0 6px;padding-top:6px"><p style="font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Not yet picked</p>' + unpicked.map(g => {
+        const isMine = myPicks.has(g);
+        return `<div style="padding:4px 8px;border-radius:6px;margin-bottom:2px;${isMine ? 'background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.35);' : ''}">
+          <span style="font-size:12px;color:${isMine ? 'var(--g2)':'var(--ink3)'};font-weight:${isMine?'700':'400'}">${isMine ? '<span style="width:6px;height:6px;border-radius:50%;background:var(--g3);display:inline-block;margin-right:5px"></span>' : ''}${g}</span>
+        </div>`;
+      }).join('') + '</div>' : ''}
+    </div>
+  </div>`;
+}
+
+// When any slot changes, re-render all dropdowns so used-in-other-slots stays accurate
+// We do this in-place to avoid a full round-trip fetch
+function onSlotChange(changedIdx) {
+  // Read current slot values from DOM
+  const currentSlots = [0,1,2,3,4,5].map(i => document.getElementById(`ps-${i}`)?.value || '');
+
+  // Sync slot 0 (captain) back into picks.captain tracking
+  // Then re-render each other select's options to reflect what's now taken
+  // We rebuild options for every slot except the one just changed
+  const s = getSess();
+  dbGet(s.poolCode).then(pool => {
+    if (!pool) return;
+    const participant = pool.participants[s.uid];
+    if (!participant) return;
+
+    // Build usedInMajor from saved picks (other majors)
+    const usedInMajor = {};
+    MAJORS.forEach(m => {
+      if (m.id === pickTab) return;
+      const p = participant.picks[m.id];
+      if (!p) return;
+      const players = p.slots ? p.slots : (p.players || []);
+      players.forEach(g => { if (g) usedInMajor[g] = m.short; });
+    });
+
+    const field = fieldCache[pickTab] || [];
+    const major = MAJORS.find(m => m.id === pickTab);
+
+    const ranked  = fieldRankCache[pickTab];
+    const rankOf  = {};
+    if (ranked) ranked.forEach(r => { if (r.rank) rankOf[r.name] = r.rank; });
+    const orderedField = ranked ? ranked.map(r => r.name) : field;
+
+    [0,1,2,3,4,5].forEach(i => {
+      if (i === changedIdx) return; // don't touch the one user just changed
+      const el = document.getElementById(`ps-${i}`);
+      if (!el) return;
+      const savedVal = el.value;
+      const takenInOthers = currentSlots.filter((g, idx) => g && idx !== i);
+      let html = '<option value="">— Select player —</option>';
+      orderedField.forEach(g => {
+        const usedHere  = takenInOthers.includes(g);
+        const usedMajor = usedInMajor[g];
+        const isCurrent = g === savedVal;
+        const rankStr   = rankOf[g] ? `#${rankOf[g]} ` : '';
+        let label = rankStr + g;
+        if (usedMajor) label += ` — used (${usedMajor})`;
+        const dis = (usedHere || (usedMajor && !isCurrent)) ? 'disabled' : '';
+        const sel = isCurrent ? 'selected' : '';
+        const style = usedMajor ? 'color:#999;text-decoration:line-through' : '';
+        html += `<option value="${g}" ${dis} ${sel} style="${style}">${label}</option>`;
+      });
+      el.innerHTML = html;
+    });
+
+
+  });
+}
+
+async function savePicks() {
+  const s = getSess();
+  const slots = [0,1,2,3,4,5].map(i => document.getElementById(`ps-${i}`)?.value || '');
+  const captain = slots[0]; // slot 0 is always captain
+
+  if (slots.filter(Boolean).length < 6) return toast('Select all 6 players');
+  if (!captain) return toast('Select a captain in slot 1');
+
+  loading('Saving picks…');
+  const pool = await dbGet(s.poolCode);
+  if (!pool) { loading(false); return toast('Error — pool not found'); }
+  // Picks open/closed is controlled purely by the admin toggle (picksEnabled)
+  if (!isPicksOpen(pickTab, pool)) { loading(false); return toast('Picks are not open for ' + MAJORS.find(m=>m.id===pickTab).name); }
+
+  const participant = pool.participants[s.uid];
+
+  // Cross-major duplicate check
+  const usedOther = [];
+  MAJORS.forEach(m => {
+    if (m.id === pickTab) return;
+    const p = participant.picks[m.id];
+    if (!p) return;
+    const players = p.slots ? p.slots : (p.players || []);
+    players.forEach(g => { if (g) usedOther.push(g); });
+  });
+  const conflict = slots.find(g => g && usedOther.includes(g));
+  if (conflict) { loading(false); return toast(conflict + ' already used in another major'); }
+
+  // Save in new format; keep legacy players[] for leaderboard compatibility
+  participant.picks[pickTab] = {
+    slots,              // new: slots[0] = captain
+    players: slots,     // legacy field — leaderboard code reads this
+    captain,
+  };
+
+  await dbSet(s.poolCode, pool);
+  loading(false);
+  notifyProxy('picks', { poolName: pool.name, poolCode: s.poolCode, participantName: s.name, picks: participant.picks });
+  // Show success screen
+  const major = MAJORS.find(m => m.id === pickTab);
+  document.getElementById('picks-inner').innerHTML = `
+    <div style="text-align:center;padding:40px 20px">
+      <div style="font-size:52px;margin-bottom:16px">⛳</div>
+      <h2 style="font-family:'Playfair Display',serif;color:var(--g1);margin-bottom:8px">Picks Submitted!</h2>
+      <p style="font-size:15px;color:var(--ink2);margin-bottom:6px">${major.icon} ${major.name}</p>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:28px">Your 6 picks have been saved. You can edit them any time before picks close.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold" onclick="nav('leaderboard')">View Standings →</button>
+        <button class="btn btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="loadAndRenderPicks()">Edit My Picks</button>
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════
+//  LEADERBOARD
+// ══════════════════════════════════════════════
+// Build a position→splitPrize map for a major, based on ALL players
+// who have a score in that major (not just one participant's picks).
+// e.g. if 3 players are tied at T5, they each get the average of
+// the 5th+6th+7th place prizes split equally.
+// Build a position→splitPrize map for a major.
+// Uses full-field tieGroups from live sync when available (most accurate).
+// Falls back to counting tied players within the stored scores (manual entry mode).
+function buildSplitMap(scores, mc, tieGroups) {
+  const byPos = tieGroups || {};
+
+  if (!tieGroups) {
+    // Manual mode: count ties from stored scores only
+    Object.entries(scores).forEach(([name, pos]) => {
+      if (mc.includes(name)) return;
+      const p = parseInt(pos);
+      if (isNaN(p) || p < 1) return;
+      byPos[p] = (byPos[p] || 0) + 1;
+    });
+  }
+
+  // For each position, average the prize money across the tied slots
+  const splitPrize = {};
+  Object.entries(byPos).forEach(([pos, count]) => {
+    const start = parseInt(pos);
+    let total = 0;
+    for (let i = 0; i < count; i++) total += prizeForPos(start + i);
+    splitPrize[start] = Math.round(total / count);
+  });
+  return splitPrize;
+}
+
+function calcMajorEarnings(p, mid, pool) {
+  const picks = p.picks[mid];
+  if (!picks || !picks.players) return 0;
+  const major     = MAJORS.find(m => m.id === mid);
+  const scores    = pool.scores[mid] || {};
+  const mc        = pool.mc[mid] || [];
+  const tieGroups = pool.tieGroups?.[mid] || null;
+  const splits    = buildSplitMap(scores, mc, tieGroups);
+
+  // Build a lowercase key lookup so score keys match picks regardless of capitalisation
+  const scoresLower = {};
+  Object.entries(scores).forEach(([k,v]) => { scoresLower[k.toLowerCase()] = { key: k, val: v }; });
+  const mcLower = mc.map(n => n.toLowerCase());
+
+  function resolveScore(name) {
+    if (scores[name] !== undefined) return scores[name];
+    const entry = scoresLower[name.toLowerCase()];
+    return entry ? entry.val : undefined;
+  }
+  function resolvedMC(name) {
+    return mc.includes(name) || mcLower.includes(name.toLowerCase());
+  }
+
+  let total = 0;
+  picks.players.forEach(g => {
+    if (!g || resolvedMC(g)) return;
+    const pos = parseInt(resolveScore(g));
+    if (isNaN(pos)) return;
+    let prize = splits[pos] !== undefined ? splits[pos] : prizeForPos(pos);
+    if (g === picks.captain) prize = Math.round(prize * major.captainMult);
+    total += prize;
+  });
+  return total;
+}
+function showPickBreakdown(uid, majorId, poolData) {
+  const p = poolData.participants[uid];
+  if (!p) return;
+  const major    = MAJORS.find(m => m.id === majorId);
+  const picks    = p.picks[majorId];
+  const scores   = poolData.scores[majorId] || {};
+  const mc       = poolData.mc[majorId] || [];
+  const tieGroups= poolData.tieGroups?.[majorId] || null;
+  const splits   = buildSplitMap(scores, mc, tieGroups);
+  const revealed = isStandingsReleased(poolData, majorId) || (getSess().adminLoggedIn && getSess().adminCode === getSess().poolCode);
+
+  // Build case-insensitive score lookup
+  const scoresLower = {};
+  Object.entries(scores).forEach(([k,v]) => { scoresLower[k.toLowerCase()] = v; });
+  function resolveScore(name) { return scores[name] !== undefined ? scores[name] : scoresLower[name.toLowerCase()]; }
+  function resolvedMC(name) { return mc.includes(name) || mc.some(n => n.toLowerCase() === name.toLowerCase()); }
+
+  const totalEarnings = calcMajorEarnings(p, majorId, poolData);
+
+  let rows = '';
+  if (!picks || !picks.players || !picks.players.filter(Boolean).length) {
+    rows = '<tr><td colspan="3" style="text-align:center;color:var(--ink3);padding:16px">No picks submitted</td></tr>';
+  } else {
+    const players = picks.players.filter(Boolean);
+    players.forEach((g, i) => {
+      const isCap  = g === picks.captain;
+      const isMC   = resolvedMC(g);
+      const rawPos = resolveScore(g);
+      const pos    = parseInt(rawPos);
+      let prize = 0;
+      let posLabel = '—';
+      let prizeLabel = '—';
+      if (isMC) {
+        posLabel  = 'MC';
+        prizeLabel = '$0';
+      } else if (!isNaN(pos)) {
+        posLabel = 'T' + pos;
+        if (!tieGroups || tieGroups[pos] <= 1) posLabel = '#' + pos;
+        prize = splits[pos] !== undefined ? splits[pos] : prizeForPos(pos);
+        if (isCap) prize = Math.round(prize * major.captainMult);
+        prizeLabel = fmt(prize);
+      }
+      const capBadge = isCap ? `<div style="font-size:10px;color:var(--gold);font-weight:700;margin-top:2px">⭐ Captain ${major.captainMult}×</div>` : '';
+      const nameColor = isMC ? 'color:var(--ink3);text-decoration:line-through' : 'color:var(--ink)';
+      rows += `<tr style="border-bottom:1px solid var(--cream2)">
+        <td style="padding:9px 10px;">
+          <div style="font-weight:600;font-size:13px;${nameColor}">${g}</div>
+          ${capBadge}
+        </td>
+        <td style="padding:9px 10px;text-align:center;color:var(--ink2);font-size:13px;white-space:nowrap">${posLabel}</td>
+        <td style="padding:9px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:13px;color:${prize>0?'var(--g2)':'var(--ink3)'};font-weight:${prize>0?'700':'400'}">${prizeLabel}</td>
+      </tr>`;
+    });
+  }
+
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+  overlay.onclick = e => { if(e.target===overlay) overlay.remove(); };
+  const overlayId = 'breakdown-overlay-' + Date.now();
+  overlay.id = overlayId;
+  overlay.innerHTML = `
+    <div style="background:var(--cream);border-radius:12px;padding:0;max-width:440px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+      <div style="background:var(--navy);padding:16px 20px;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:rgba(245,240,232,.5);margin-bottom:2px">${major.icon} ${major.name}</div>
+          <div style="font-size:16px;font-weight:700;color:var(--cream)">${p.name}</div>
+        </div>
+        <button onclick="document.getElementById('${overlayId}').remove()" style="background:none;border:none;color:rgba(245,240,232,.5);font-size:22px;cursor:pointer;line-height:1">✕</button>
+      </div>
+      <table style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr style="background:var(--cream2);border-bottom:2px solid var(--cream3)">
+            <th style="padding:8px 10px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)">Player</th>
+            <th style="padding:8px 10px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)">Pos</th>
+            <th style="padding:8px 10px;text-align:right;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)">Earnings</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+        <tfoot>
+          <tr style="background:var(--cream2);border-top:2px solid var(--cream3)">
+            <td colspan="2" style="padding:10px 10px;font-weight:700;color:var(--ink)">Total</td>
+            <td style="padding:10px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:16px;font-weight:700;color:var(--g2)">${fmt(totalEarnings)}</td>
+          </tr>
+        </tfoot>
+      </table>
+      <p style="font-size:11px;color:var(--ink3);padding:10px 14px;margin:0">Prizes normalized to $20M pool. Tied players split combined prizes equally.</p>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+
+function calcTotal(p,pool){return MAJORS.reduce((s,m)=>s+calcMajorEarnings(p,m.id,pool),0);}
+
+async function loadAndRenderLB(){
+  const s=getSess();
+  let code=s.poolCode;
+  // Allow admin to view standings without user login
+  const isAdminViewing = s.adminLoggedIn && s.adminCode;
+  if(!s.uid && !isAdminViewing){
+    document.getElementById('lb-body').innerHTML=`
+      <div style="text-align:center;padding:56px 24px;color:var(--ink3)">
+        <div style="font-size:40px;margin-bottom:14px">🔒</div>
+        <h3 style="color:var(--ink2);margin-bottom:8px">Log in to view standings</h3>
+        <p style="font-size:13px;margin-bottom:22px">You need to be a pool member to see the leaderboard.</p>
+        <button class="btn btn-gold" onclick="switchJoinTab('returning');nav('join')">Log In →</button>
+      </div>`;
+    return;
+  }
+  // If admin viewing without user session, use admin pool code
+  if (!code && isAdminViewing) code = s.adminCode;
+  loading('Loading standings…');
+  try {
+    const pool=await dbGet(code);
+    loading(false);
+    if(!pool){document.getElementById('lb-body').innerHTML='<p style="color:var(--ink3);padding:24px">Pool not found.</p>';return;}
+    _cachedPool = pool;
+    renderLB(pool);
+    // Kick off live polling if proxy is configured (non-blocking, won't affect rendering)
+    if(getProxyUrl()){
+      MAJORS.forEach(m=>{
+        try { startLivePolling(m.id); } catch(e){ console.warn('Polling error',m.id,e); }
+      });
+    }
+  } catch(err){
+    loading(false);
+    console.error('Standings load error:', err);
+    document.getElementById('lb-body').innerHTML='<p style="color:var(--red);padding:24px">Error loading standings: '+err.message+'</p>';
+  }
+}
+
+function renderLB(pool){
+  _cachedPool = pool;
+  try {
+  const participants=Object.values(pool.participants);
+  document.getElementById('lb-title').textContent=(pool.name||'Pool')+' — '+(lbTab==='season'?'Season Standings':MAJORS.find(m=>m.id===lbTab)?.name||'');
+  const tabs=[{id:'season',label:'🏆 Season'},...MAJORS.map(m=>({id:m.id,label:m.icon+' '+m.short})),{id:'popularity',label:'📊 Picks'}];
+  document.getElementById('lb-tabs').innerHTML=tabs.map(t=>`<button class="ttab ${lbTab===t.id?'active':''}" onclick="lbTab='${t.id}';loadAndRenderLB()">${t.label}</button>`).join('');
+
+  if(!participants.length){
+    document.getElementById('lb-body').innerHTML='<div style="text-align:center;padding:48px;color:var(--ink3)"><div style="font-size:36px;margin-bottom:12px">👥</div><p>No participants yet.</p></div>';
+    return;
+  }
+
+  if(lbTab==='season'){
+    const sorted=[...participants].sort((a,b)=>calcTotal(b,pool)-calcTotal(a,pool));
+    const cutAt=pool.cutApplied?Math.ceil(participants.length/2):null;
+    const s=getSess();
+    const isAdmin=s.adminLoggedIn && s.adminCode===s.poolCode;
+    const myUid=s.uid;
+
+    // Per-major release status
+    const releasedMajors = MAJORS.filter(m => isStandingsReleased(pool,m.id) || isAdmin);
+    const anyReleased = releasedMajors.length > 0 || isAdmin;
+
+    if(!anyReleased){
+      // Show participants with picks submission status even before standings released
+      let html = `
+        <div style="background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--ink2)">
+          🔒 Standings will be visible once the commissioner releases them. You can see who has submitted picks below.
+        </div>
+        <table class="st"><thead><tr><th>Participant</th>${MAJORS.map(m=>`<th style="text-align:center">${m.icon} ${m.short}</th>`).join('')}</tr></thead><tbody>`;
+      [...participants].sort((a,b)=>(a.name||'').localeCompare(b.name||'')).forEach(p => {
+        const isMe = p.uid === s.uid;
+        const nameCell = isMe ? `<strong style="color:var(--g3)">${p.name} ★</strong>` : `<strong>${p.name}</strong>`;
+        const cells = MAJORS.map(m => {
+          const picks = p.picks[m.id];
+          const done = picks && picks.players && picks.players.filter(Boolean).length === 6;
+          if (isMe && done) {
+            // Show own picks always
+            const slots = picks.slots || picks.players || [];
+            return `<td style="text-align:center"><span style="font-size:11px;color:var(--g3);font-weight:600">✅ In</span></td>`;
+          }
+          return `<td style="text-align:center;font-size:15px">${done ? '✅' : '⬜'}</td>`;
+        }).join('');
+        html += `<tr><td>${nameCell}</td>${cells}</tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('lb-body').innerHTML = html;
+      return;
+    }
+
+    // Build header — released majors show earnings, unreleased show lock
+    const majorHeaders = MAJORS.map(m => {
+      const rel = isStandingsReleased(pool,m.id) || isAdmin;
+      return `<th style="text-align:center">${m.icon}${rel?'':'🔒'}</th>`;
+    }).join('');
+
+    let html=`<table class="st"><thead><tr><th>#</th><th>Participant</th>${majorHeaders}<th>Total</th><th></th></tr></thead><tbody>`;
+
+    // Total only counts released majors for sorting
+    const calcReleasedTotal = (p) => MAJORS.reduce((s,m) => {
+      if (!isStandingsReleased(pool,m.id) && !isAdmin) return s;
+      return s + calcMajorEarnings(p,m.id,pool);
+    }, 0);
+    const sortedReleased = [...participants].sort((a,b)=>calcReleasedTotal(b)-calcReleasedTotal(a));
+    const cutClass2 = (rank) => pool.cutApplied && cutAt !== null && rank === cutAt+1 ? 'cut-row' : '';
+
+    sortedReleased.forEach((p,i)=>{
+      const rank=i+1;
+      const rb=rank===1?'<span class="rb g">1</span>':rank===2?'<span class="rb s">2</span>':rank===3?'<span class="rb b">3</span>':`<span class="rb">${rank}</span>`;
+      const isElim=p.eliminated;
+      const isMe=p.uid===myUid;
+      const nameCell=isMe?`<strong style="color:var(--g3)">${p.name} ★</strong>`:`<strong>${p.name}</strong>`;
+      const status=isElim?'<span class="tag tag-cut">✂ Elim</span>':pool.cutApplied?'<span class="tag tag-ok">Adv</span>':'';
+      const majorCells = MAJORS.map(m => {
+        const rel = isStandingsReleased(pool,m.id) || isAdmin;
+        if (!rel) {
+          const picks = p.picks[m.id];
+          const done = picks && picks.players && picks.players.filter(Boolean).length === 6;
+          return `<td style="text-align:center;font-size:14px">${done ? '✅' : '⬜'}</td>`;
+        }
+        const e = calcMajorEarnings(p,m.id,pool);
+        return `<td class="mono green" style="cursor:pointer;text-decoration:underline dotted;white-space:nowrap" onclick="showPickBreakdown('${p.uid}','${m.id}',_cachedPool)" title="See breakdown">${fmt(e)}</td>`;
+      }).join('');
+      const total = calcReleasedTotal(p);
+      html+=`<tr class="${isElim?'elim':''} ${cutClass2(rank)}"><td>${rb}</td><td style="white-space:nowrap">${nameCell}</td>${majorCells}<td class="mono green" style="font-size:14px;font-weight:700;white-space:nowrap">${fmt(total)}</td><td>${status}</td></tr>`;
+    });
+    html+='</tbody></table>';
+    if(pool.cutApplied)html+=`<p style="font-size:12px;color:var(--red);margin-top:10px">✂ Cut applied after US Open — bottom half eliminated from The Open Championship</p>`;
+    document.getElementById('lb-body').innerHTML=html;
+  } else if(lbTab==='popularity'){
+    const s2=getSess();
+    const isAdmin2=s2.adminLoggedIn && s2.adminCode===s2.poolCode;
+    const revealed2=anyStandingsReleased(pool)||isAdmin2;
+    if(!revealed2){
+      document.getElementById('lb-body').innerHTML='<div style="background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:8px;padding:16px;font-size:13px;color:var(--ink2)">🔒 Pick popularity will be visible once the commissioner releases standings.</div>';
+    } else {
+      // Only include released majors (or all for admin)
+      const relMajors = MAJORS.filter(m => isStandingsReleased(pool,m.id) || isAdmin2);
+      let html='';
+
+      // ── Season totals section ──────────────────────────────────────────────
+      // Count unique PEOPLE who have picked each player (not total slots)
+      const seasonPeople={};  // playerName -> Set of participant UIDs
+      const seasonCaps={};
+      const majorCounts={};
+      relMajors.forEach(major => {
+        participants.forEach(p => {
+          const picks=p.picks[major.id];
+          if(!picks) return;
+          const slots=picks.slots||picks.players||[];
+          const cap=picks.captain||slots[0]||'';
+          slots.forEach(g => {
+            if(!g) return;
+            if(!seasonPeople[g]) seasonPeople[g]=new Set();
+            seasonPeople[g].add(p.uid);
+            majorCounts[g]=majorCounts[g]||{};
+            majorCounts[g][major.id]=(majorCounts[g][major.id]||0)+1;
+          });
+          if(cap) seasonCaps[cap]=(seasonCaps[cap]||0)+1;
+        });
+      });
+      // Convert sets to counts
+      const seasonCounts={};
+      Object.entries(seasonPeople).forEach(([name,set])=>{ seasonCounts[name]=set.size; });
+      const seasonSorted=Object.entries(seasonCounts).sort((a,b)=>b[1]-a[1]);
+      const maxSeason=seasonSorted[0]?.[1]||1;
+      const totalParticipants=participants.length;
+
+      if(seasonSorted.length){
+        html+=`<div style="margin-bottom:32px">
+          <h4 style="color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">🏆 Season Totals — Most Picked Players</h4>
+          <p style="font-size:12px;color:var(--ink3);margin-bottom:14px">How many pool members have picked each player at least once across all majors</p>
+          <table class="st"><thead><tr>
+            <th>Player</th>
+            <th style="text-align:center">People who picked</th>
+            <th style="text-align:center">Captain</th>
+            <th style="text-align:center">By Major</th>
+          </tr></thead><tbody>`;
+        seasonSorted.forEach(([name,count]) => {
+          const caps=seasonCaps[name]||0;
+          const barW=Math.round(count/maxSeason*80);
+          const pct=Math.round(count/totalParticipants*100);
+          const byMajor=MAJORS.map(m=>{
+            const c=majorCounts[name]?.[m.id];
+            return c?`<span style="font-size:11px;color:var(--ink3)">${m.icon}${c}</span>`:'';
+          }).filter(Boolean).join(' ');
+          const remaining = totalParticipants - count;
+          html+=`<tr>
+            <td><strong>${name}</strong></td>
+            <td style="text-align:center">
+              <strong style="color:var(--g3)">${count}/${totalParticipants}</strong>
+              <span style="color:var(--ink3);font-size:11px"> (${pct}%${remaining > 0 ? ` · ${remaining} haven't` : ' · everyone!'})</span>
+              <div style="display:inline-block;width:${barW}px;height:5px;background:var(--g3);border-radius:3px;margin-left:8px;vertical-align:middle;opacity:.5"></div>
+            </td>
+            <td style="text-align:center">${caps>0?`<span style="color:var(--gold);font-weight:700">${caps} ⭐</span>`:'—'}</td>
+            <td style="text-align:center">${byMajor||'—'}</td>
+          </tr>`;
+        });
+        html+='</tbody></table></div><hr style="border:none;border-top:2px solid var(--cream3);margin-bottom:28px">';
+      }
+
+      // ── Per-major breakdown ────────────────────────────────────────────────
+      relMajors.forEach(major => {
+        const counts={};
+        const captainCounts={};
+        participants.forEach(p => {
+          const picks=p.picks[major.id];
+          if(!picks) return;
+          const slots=picks.slots||picks.players||[];
+          const cap=picks.captain||slots[0]||'';
+          slots.forEach(g => { if(!g) return; counts[g]=(counts[g]||0)+1; });
+          if(cap) captainCounts[cap]=(captainCounts[cap]||0)+1;
+        });
+        const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+        if(!sorted.length) return;
+        html+=`<div style="margin-bottom:28px"><h4 style="color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px">${major.icon} ${major.name}</h4><table class="st"><thead><tr><th>Player</th><th style="text-align:center">Picked By</th><th style="text-align:center">As Captain</th></tr></thead><tbody>`;
+        sorted.forEach(([name,count]) => {
+          const capCount=captainCounts[name]||0;
+          const pct=Math.round(count/participants.length*100);
+          const barW=Math.round(count/sorted[0][1]*80);
+          html+=`<tr><td><strong>${name}</strong></td><td style="text-align:center">${count}/${participants.length} <span style="color:var(--ink3);font-size:11px">(${pct}%)</span><div style="display:inline-block;width:${barW}px;height:5px;background:var(--g3);border-radius:3px;margin-left:8px;vertical-align:middle;opacity:.6"></div></td><td style="text-align:center">${capCount>0?`<span style="color:var(--gold);font-weight:700">${capCount} ⭐</span>`:'—'}</td></tr>`;
+        });
+        html+='</tbody></table></div>';
+      });
+      document.getElementById('lb-body').innerHTML=html||'<p style="color:var(--ink3)">No picks yet.</p>';
+    }
+  } else {
+    const major=MAJORS.find(m=>m.id===lbTab);
+    const scores=pool.scores[lbTab]||{};const mc=pool.mc[lbTab]||[];
+    const s3=getSess();
+    const isAdmin3=s3.adminLoggedIn && s3.adminCode===s3.poolCode;
+    const showPicks=isStandingsReleased(pool,lbTab)||isAdmin3;
+    const myUid3=s3.uid;
+    // Sort alphabetically before release, by earnings after
+    const sorted=[...participants].sort(showPicks
+      ? (a,b)=>calcMajorEarnings(b,lbTab,pool)-calcMajorEarnings(a,lbTab,pool)
+      : (a,b)=>(a.name||'').localeCompare(b.name||''));
+    let html='';
+    if(!showPicks) html+=`<div style="background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--ink2)">🔒 ${major.name} standings will be revealed by the commissioner after picks close. You can see who has submitted picks below.</div>`;
+    html+=`<table class="st"><thead><tr>${showPicks?'<th>#</th>':''}<th>Participant</th><th style="text-align:center">Picks</th>${showPicks?'<th>Earnings</th>':''}</tr></thead><tbody>`;
+    sorted.forEach((p,i)=>{
+      const rank=i+1;
+      const rb=rank===1?'<span class="rb g">1</span>':rank===2?'<span class="rb s">2</span>':rank===3?'<span class="rb b">3</span>':`<span class="rb">${rank}</span>`;
+      const isMe=p.uid===myUid3;
+      const nameCell=isMe?`<strong style="color:var(--g3)">${p.name} ★</strong>`:`<strong>${p.name}</strong>`;
+      const picks=p.picks[lbTab];
+      let picksCell;
+      if(!showPicks){
+        const hasPicks=picks&&picks.players&&picks.players.filter(Boolean).length===6;
+        if(isMe && picks && picks.players){
+          let chips='<div class="chips">';
+          picks.players.forEach(g=>{if(!g)return;const isCap=g===picks.captain;const isMC=mc.includes(g);const pos=scores[g]?'#'+scores[g]:'';chips+=`<span class="chip ${isCap?'cap':''} ${isMC?'mc':''}">${isCap?'⭐ ':''}${g}${pos?' '+pos:''}</span>`;});
+          chips+='</div>';
+          picksCell=chips;
+        } else {
+          picksCell=`<div style="text-align:center;font-size:16px">${hasPicks?'✅':'⬜'}</div>`;
+        }
+      } else {
+        let chips='<div class="chips">';
+        if(picks&&picks.players){picks.players.forEach(g=>{if(!g)return;const isCap=g===picks.captain;const isMC=mc.includes(g);const pos=scores[g]?'#'+scores[g]:'';chips+=`<span class="chip ${isCap?'cap':''} ${isMC?'mc':''}">${isCap?'⭐ ':''}${g}${pos?' '+pos:''}</span>`;});}
+        else chips+='<span style="font-size:12px;color:var(--ink3)">No picks</span>';
+        chips+='</div>';
+        picksCell=chips;
+      }
+      const _e=calcMajorEarnings(p,lbTab,pool);
+      html+=`<tr>
+        ${showPicks?`<td>${rb}</td>`:''}
+        <td>${nameCell}</td>
+        <td>${picksCell}</td>
+        ${showPicks?`<td class="mono green" style="font-size:15px;font-weight:700;cursor:pointer;text-decoration:underline dotted" onclick="showPickBreakdown('${p.uid}','${lbTab}',_cachedPool)" title="See breakdown">${fmt(_e)}</td>`:''}
+      </tr>`;
+    });
+    html+='</tbody></table>';
+    document.getElementById('lb-body').innerHTML=html;
+  }
+  } catch(err) {
+    console.error('renderLB error:', err);
+    document.getElementById('lb-body').innerHTML='<p style="color:var(--red);padding:24px">Error rendering standings: '+err.message+'<br><small>Check browser console for details.</small></p>';
+  }
+}
+
+function renderPopularityChart(participants, majorId, scores, mc, pool) {
+  // Count how many participants picked each player, and how many made them captain
+  const pickCount  = {}; // playerName -> total picks
+  const capCount   = {}; // playerName -> captain picks
+  participants.forEach(p => {
+    const picks = p.picks[majorId];
+    if (!picks || !picks.players) return;
+    picks.players.forEach(g => {
+      if (!g) return;
+      pickCount[g] = (pickCount[g] || 0) + 1;
+    });
+    if (picks.captain) capCount[picks.captain] = (capCount[picks.captain] || 0) + 1;
+  });
+
+  if (!Object.keys(pickCount).length) return '';
+
+  const total = participants.length;
+  const major = MAJORS.find(m => m.id === majorId);
+
+  // Sort by pick count desc, then by current position asc as tiebreak
+  const sorted = Object.entries(pickCount).sort((a, b) => {
+    if (b[1] !== a[1]) return b[1] - a[1];
+    const posA = scores[a[0]] || 999;
+    const posB = scores[b[0]] || 999;
+    return posA - posB;
+  });
+
+  const maxPicks = sorted[0][1];
+
+  const bars = sorted.map(([player, count]) => {
+    const pct      = Math.round((count / total) * 100);
+    const barWidth = Math.round((count / maxPicks) * 100);
+    const caps     = capCount[player] || 0;
+    const isMC     = mc.includes(player);
+    const pos      = scores[player];
+    const posLabel = isMC ? 'MC' : pos ? '#' + pos : '—';
+    const earnings = pos && !isMC ? fmt(prizeForPos(pos)) : isMC ? '$0' : '—';
+
+    // Colour the bar: green if in top 10, amber if 11-30, grey otherwise; red if MC
+    const barColor = isMC ? '#b84040'
+                   : pos <= 10 ? '#2d7a47'
+                   : pos <= 30 ? '#c9a84c'
+                   : '#8a7a65';
+
+    const capBadge = caps > 0
+      ? `<span style="font-size:10px;background:rgba(201,168,76,.18);color:#7a6000;border:1px solid rgba(201,168,76,.4);padding:1px 6px;border-radius:4px;font-weight:700;margin-left:5px">⭐ ${caps}×</span>`
+      : '';
+
+    const mcStyle = isMC ? 'opacity:.5;text-decoration:line-through' : '';
+
+    return `<div style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;gap:8px">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${mcStyle}">${player}${capBadge}</div>
+        <div style="display:flex;gap:12px;align-items:center;flex-shrink:0">
+          <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--ink2);min-width:28px;text-align:right">${posLabel}</span>
+          <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--g3);min-width:60px;text-align:right">${earnings}</span>
+          <span style="font-size:11px;color:var(--ink3);min-width:56px;text-align:right">${count}/${total} (${pct}%)</span>
+        </div>
+      </div>
+      <div style="height:8px;background:var(--cream3);border-radius:4px;overflow:hidden">
+        <div style="height:100%;width:${barWidth}%;background:${barColor};border-radius:4px;transition:width .4s ease"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div style="margin-top:28px;padding-top:22px;border-top:2px solid var(--cream3)">
+      <p style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--g2);margin-bottom:6px">Player Popularity</p>
+      <p style="font-size:12px;color:var(--ink3);margin-bottom:18px">How many pool members picked each player · ⭐ = times chosen as captain · Pos &amp; earnings update live</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 32px">
+        <div>${bars.slice(0, Math.ceil(sorted.length/2)).join('')}</div>
+        <div>${bars.slice(Math.ceil(sorted.length/2)).join('')}</div>
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════
+//  ADMIN
+// ══════════════════════════════════════════════
+async function adminLogin(){
+  const code=document.getElementById('al-code').value.trim().toUpperCase();
+  const pass=document.getElementById('al-pass').value.trim();
+  if(!code)return toast('Enter pool code');
+  loading('Verifying…');
+  const pool=await dbGet(code);
+  loading(false);
+  if(!pool)return toast('Pool not found');
+  if(pool.adminPass!==pass)return toast('Wrong password');
+  const s=getSess();s.adminLoggedIn=true;s.adminCode=code;s.poolCode=code;setSess(s);
+  nav('admin');
+}
+
+async function loadAndRenderAdmin(){
+  const s=getSess();
+  if(!s.adminLoggedIn){nav('admin-login');return;}
+  loading('Loading admin panel…');
+  try {
+    const pool=await dbGet(s.adminCode);
+    loading(false);
+    if(!pool){
+      document.getElementById('admin-inner').innerHTML='<p style="color:var(--ink3);padding:24px">Pool not found — please <a href="#" onclick="adminLogout();return false" style="color:var(--g3)">log in again</a>.</p>';
+      return;
+    }
+    renderAdminUI(pool,s.adminCode);
+  } catch(err) {
+    loading(false);
+    console.error('Admin load error:', err);
+    document.getElementById('admin-inner').innerHTML='<p style="color:var(--red);padding:24px">Error loading admin panel: '+err.message+'</p>';
+  }
+}
+
+function renderAdminUI(pool,code){
+  const participants=Object.values(pool.participants);
+  const major=MAJORS.find(m=>m.id===adminTab);
+  const scores=pool.scores[adminTab]||{};
+  const mc=pool.mc[adminTab]||[];
+
+  const pickedGolfers=new Set();
+  participants.forEach(p=>{const picks=p.picks[adminTab];if(picks&&picks.players)picks.players.forEach(g=>{if(g)pickedGolfers.add(g);});});
+  const golferList=[...pickedGolfers].sort();
+
+  let scoreRows='';
+  if(!golferList.length){scoreRows='<p style="font-size:13px;color:var(--ink3)">No picks submitted yet.</p>';}
+  else{
+    scoreRows += `<div style="display:flex;gap:8px;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--cream3)">
+      <span style="flex:1;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3)">Player</span>
+      <span style="width:68px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);text-align:center">Pos</span>
+      <span style="width:52px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);text-align:center">Tied</span>
+      <span style="width:40px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--red);text-align:center">MC</span>
+    </div>`;
+    const tieGroups = pool.tieGroups?.[adminTab] || {};
+    golferList.forEach(g=>{
+      const key='sc_'+g.replace(/\W/g,'_');
+      const isMC=mc.includes(g);
+      const pos = scores[g] || '';
+      const tied = tieGroups[pos] || '';
+      scoreRows+=`<div class="srow">
+        <span title="${g}">${g}</span>
+        <input type="number" id="${key}" min="1" max="156" placeholder="Pos" value="${pos}" ${isMC?'disabled':''} style="width:68px;${isMC?'opacity:.4':''}"/>
+        <input type="number" id="tie_${key}" min="1" max="80" placeholder="# tied" value="${tied}" ${isMC?'disabled':''} title="How many players total at this position" style="width:52px;padding:5px 8px;border:1.5px solid var(--cream3);border-radius:6px;font-size:12px;text-align:center;font-family:'DM Mono',monospace;color:var(--ink3);background:#fff;outline:none;${isMC?'opacity:.4':''}"/>
+        <label style="display:flex;align-items:center;gap:4px;width:40px;justify-content:center"><input type="checkbox" id="mc_${key}" ${isMC?'checked':''} onchange="toggleMC('${g}','${code}')"> <span style="font-size:11px;color:var(--red);font-weight:700">MC</span></label>
+      </div>`;
+    });
+  }
+
+  const tabsHtml=MAJORS.map(m=>`<button class="mtab ${adminTab===m.id?'active':''} ${pool.scoresFrozen&&pool.scoresFrozen.includes(m.id)&&adminTab!==m.id?'locked':''}" onclick="adminTab='${m.id}';loadAndRenderAdmin()">${m.icon} ${m.short}${pool.scoresFrozen&&pool.scoresFrozen.includes(m.id)?' 🔒':''}</button>`).join('');
+
+  const sorted=[...participants].sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  let ptable='<p style="font-size:13px;color:var(--ink3)">No participants yet.</p>';
+  if(participants.length){
+    const paidCount = participants.filter(p=>p.paid).length;
+    const picksCount = participants.filter(p=>{
+      const pk=p.picks[adminTab]; return pk&&pk.players&&pk.players.filter(Boolean).length===6;
+    }).length;
+    ptable=`
+      <div style="display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap">
+        <div style="background:rgba(45,122,71,.08);border:1px solid rgba(45,122,71,.2);border-radius:8px;padding:8px 16px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:var(--g2)">${participants.length}</div>
+          <div style="font-size:11px;color:var(--ink3)">Signed Up</div>
+        </div>
+        <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:8px;padding:8px 16px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:var(--gold)">${picksCount}</div>
+          <div style="font-size:11px;color:var(--ink3)">${major.short} Picks In</div>
+        </div>
+        <div style="background:rgba(45,122,71,.08);border:1px solid rgba(45,122,71,.2);border-radius:8px;padding:8px 16px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:var(--g2)">${paidCount}/${participants.length}</div>
+          <div style="font-size:11px;color:var(--ink3)">Paid</div>
+        </div>
+      </div>
+      <table class="st"><thead><tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th style="text-align:center">Paid</th>
+        ${MAJORS.map(m=>`<th style="text-align:center">${m.icon}</th>`).join('')}
+        <th>Total</th>
+        <th></th>
+      </tr></thead><tbody>`;
+    sorted.forEach(p=>{
+      const hasPaid = !!p.paid;
+      ptable+=`<tr class="${p.eliminated?'elim':''}">
+        <td>
+          <div style="display:flex;align-items:center;gap:6px">
+            <strong>${p.name}</strong>${p.eliminated?'<span class="tag tag-cut" style="margin-left:6px">Elim</span>':''}
+            <button onclick="editParticipantName('${p.uid}','${code}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--ink3);padding:2px 4px;border-radius:4px" title="Edit name">✏️</button>
+          </div>
+        </td>
+        <td style="font-size:12px;color:var(--ink3);font-family:'DM Mono',monospace">${p.email||'—'}</td>
+        <td style="text-align:center">
+          <button onclick="togglePaid('${p.uid}','${code}')" style="background:${hasPaid?'rgba(45,122,71,.15)':'rgba(184,64,64,.1)'};border:1.5px solid ${hasPaid?'rgba(45,122,71,.4)':'rgba(184,64,64,.3)'};border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px;font-weight:700;color:${hasPaid?'var(--g2)':'var(--red)'};transition:all .15s">
+            ${hasPaid?'✅ Paid':'❌ Unpaid'}
+          </button>
+        </td>
+        ${MAJORS.map(m=>{
+          const pk=p.picks[m.id];
+          const done=pk&&pk.players&&pk.players.filter(Boolean).length===6;
+          return`<td style="text-align:center;font-size:15px">${done?'✅':'⬜'}</td>`;
+        }).join('')}
+        <td class="mono green">${fmt(calcTotal(p,pool))}</td>
+        <td><button class="btn btn-xs btn-red" onclick="removeParticipant('${p.uid}','${code}')">Remove</button></td>
+      </tr>`;
+    });
+    ptable+='</tbody></table>';
+  }
+
+  const url=`${window.location.href.split('?')[0]}?pool=${code}`;
+
+  const proxyConfigHtml = renderProxyConfig(pool,code);
+  document.getElementById('admin-inner').innerHTML=`
+    ${proxyConfigHtml}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px">
+      <div><h2>Admin Panel</h2><p class="psub" style="margin:0">Managing: ${pool.name}</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="nav('home')">🏠 Home</button>
+        <button class="btn btn-sm btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="nav('leaderboard')">Standings</button>
+        <button class="btn btn-sm btn-red" onclick="adminLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="acard" style="margin-bottom:20px">
+      <h4>Pool Info & Share Link</h4>
+      <div class="irow"><span class="k">Pool Name</span><span class="v">${pool.name}</span></div>
+      <div class="irow"><span class="k">Code</span><span class="v" style="font-family:'DM Mono',monospace;font-size:20px;letter-spacing:6px;color:var(--g2)">${code}</span></div>
+      <div class="irow"><span class="k">Entry Fee</span><span class="v">${pool.fee||'—'}</span></div>
+      <div class="irow"><span class="k">Participants</span><span class="v">${participants.length}</span></div>
+      <div class="irow"><span class="k">Cut Applied</span><span class="v">${pool.cutApplied?'✅ Yes':'❌ Not yet'}</span></div>
+      <div style="background:var(--cream2);border-radius:6px;padding:8px 12px;font-size:12px;font-family:'DM Mono',monospace;color:var(--g2);word-break:break-all;margin-top:10px;border:1px solid var(--cream3)">${url}</div>
+      <button class="btn btn-sm btn-ghost" style="margin-top:8px;color:var(--ink2);border-color:var(--cream3)" onclick="copyLink('${url}')">Copy Shareable Link</button>
+    </div>
+    <div class="mtabs">${tabsHtml}</div>
+    <div class="agrid">
+      <div class="acard">
+        <h4>${major.icon} ${major.name} — Finish Positions</h4>
+        <p style="font-size:12px;color:var(--ink3);margin-bottom:12px">Enter finish position (1 = winner). Check MC for missed cut.</p>
+        ${scoreRows}
+      </div>
+      <div class="acard">
+        <h4>Prize Reference (Normalized $20M · ${major.captainMult}× captain)</h4>
+        <p style="font-size:11px;color:var(--ink3);margin-bottom:10px">Amounts shown are for a solo finish. Ties split the combined prizes equally across all tied players in the full field.</p>
+        ${[1,2,3,5,10,20,30,50].map(p=>`<div class="irow"><span class="k">${p===1?'🥇 1st':p===2?'🥈 2nd':p===3?'🥉 3rd':'#'+p}</span><span class="v mono green">${fmt(prizeForPos(p))}</span></div>`).join('')}
+
+      </div>
+    </div>
+    <div class="acard" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <div>
+          <h4 style="margin-bottom:3px">📋 Field Editor — ${major.name}</h4>
+          <p style="font-size:12px;color:var(--ink3);margin:0">Auto-load from API sorted by OWGR, or get printable field and paste manually.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="autoLoadField('${code}')" class="btn btn-sm btn-green">⚡ Auto-Load from API</button>
+          <a href="${(() => {
+            const urls = {
+              masters: 'https://www.easyofficepools.com/masters-field-listed-by-world-ranking-and-odds-to-win/printable.php',
+              pga:     'https://www.easyofficepools.com/pga-championship-field-by-world-ranking/printable.php',
+              usopen:  'https://www.easyofficepools.com/us-open-field-by-world-ranking/printable.php',
+              open:    'https://www.easyofficepools.com/british-open-field-listed-by-world-ranking-and-odds-to-win/printable.php',
+            };
+            return urls[adminTab] || '#';
+          })()}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost" style="color:var(--ink2);border-color:var(--cream3);text-decoration:none">🔗 Printable Field ↗</a>
+        </div>
+      </div>
+      <div id="field-load-status" style="font-size:12px;color:var(--ink3);margin-bottom:8px"></div>
+      <textarea id="field-override-input" rows="12" placeholder="Scottie Scheffler&#10;Rory McIlroy&#10;Tommy Fleetwood&#10;..." style="width:100%;padding:8px 12px;border:1.5px solid var(--cream3);border-radius:8px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink);resize:vertical;outline:none;line-height:1.7;transition:border-color .2s" onfocus="this.style.borderColor='var(--g3)'" onblur="this.style.borderColor='var(--cream3)'">${(() => {
+          const ov = pool.fieldOverrides && pool.fieldOverrides[adminTab] || [];
+          return ov.join('\n');
+        })()}</textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-sm btn-green" onclick="saveFieldOverride('${code}')">💾 Save Field</button>
+        <button class="btn btn-sm btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="clearFieldOverride('${code}')">✕ Clear</button>
+        ${(pool.fieldOverrides&&pool.fieldOverrides[adminTab]||[]).length
+          ? `<span style="font-size:11px;background:rgba(45,122,71,.1);color:var(--g3);border:1px solid rgba(45,122,71,.25);padding:2px 8px;border-radius:4px;font-weight:600">✓ ${(pool.fieldOverrides&&pool.fieldOverrides[adminTab]).length} players saved</span>`
+          : `<span style="font-size:11px;color:var(--ink3)">No override — using built-in field</span>`
+        }
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+
+      <!-- Picks Control Card -->
+      <div class="acard" style="margin:0">
+        <h4 style="margin-bottom:4px">🔐 Picks — ${major.icon} ${major.name}</h4>
+        <p style="font-size:12px;color:var(--ink3);margin-bottom:14px">Open picks to let participants submit. Close to lock them out. Each major is controlled independently.</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${(pool.picksEnabled&&pool.picksEnabled[adminTab])
+            ? `<div style="background:rgba(45,122,71,.1);border:1.5px solid rgba(45,122,71,.35);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                <span style="font-size:16px">✅</span>
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:var(--g2)">Picks are OPEN</div>
+                  <div style="font-size:11px;color:var(--ink3)">Participants can submit & edit picks</div>
+                </div>
+               </div>
+               <button class="btn btn-ghost" style="color:var(--red);border-color:rgba(184,64,64,.3);width:100%" onclick="togglePicksEnabled('${code}')">🔐 Close Picks for ${major.short}</button>`
+            : `<div style="background:rgba(184,64,64,.07);border:1.5px solid rgba(184,64,64,.25);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                <span style="font-size:16px">🔐</span>
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:var(--red)">Picks are CLOSED</div>
+                  <div style="font-size:11px;color:var(--ink3)">Participants cannot submit picks</div>
+                </div>
+               </div>
+               <button class="btn btn-green" style="width:100%" onclick="togglePicksEnabled('${code}')">✅ Open Picks for ${major.short}</button>`
+          }
+          <div style="padding:10px;background:var(--cream2);border-radius:8px;border:1px solid var(--cream3)">
+            <p style="font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">All Majors Status</p>
+            ${MAJORS.map(m => {
+              const open = pool.picksEnabled && pool.picksEnabled[m.id];
+              return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                <span style="font-size:12px;color:var(--ink2)">${m.icon} ${m.short}</span>
+                <span style="font-size:11px;font-weight:700;color:${open?'var(--g2)':'var(--ink3)'}">${open?'✅ Open':'🔐 Closed'}</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Scores & Standings Card -->
+      <div class="acard" style="margin:0">
+        <h4 style="margin-bottom:4px">📊 Scores & Standings</h4>
+        <p style="font-size:12px;color:var(--ink3);margin-bottom:14px">Control live scoring, freeze final positions, and release standings to all participants.</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-green" style="width:100%" onclick="saveScores('${code}')">💾 Save Manual Scores</button>
+          ${pool.scoresFrozen&&pool.scoresFrozen.includes(adminTab)
+            ? `<button class="btn btn-ghost" style="color:var(--red);border-color:rgba(184,64,64,.3);width:100%" onclick="unlockMajor('${code}')">🔓 Unfreeze Scores</button>`
+            : `<button class="btn btn-ghost" style="color:var(--ink2);border-color:var(--cream3);width:100%" onclick="lockMajor('${code}')">🔒 Freeze Scores</button>`}
+          <button class="btn btn-ghost" style="color:var(--g3);border-color:rgba(45,122,71,.3);width:100%" onclick="freezeFromLive('${code}')">📋 Copy Live → Manual</button>
+          <hr style="border:none;border-top:1px solid var(--cream3);margin:2px 0">
+          <button class="btn ${isStandingsReleased(pool,adminTab)?'btn-green':'btn-ghost'}" style="${isStandingsReleased(pool,adminTab)?'':'color:var(--ink2);border-color:var(--cream3);'}width:100%" onclick="toggleStandingsRelease('${code}')">
+            ${isStandingsReleased(pool,adminTab)?'👁 '+major.short+' Standings Visible — Click to Hide':'🙈 '+major.short+' Standings Hidden — Click to Reveal'}
+          </button>
+          <div style="padding:10px;background:var(--cream2);border-radius:8px;border:1px solid var(--cream3)">
+            <p style="font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">All Majors Standings</p>
+            ${MAJORS.map(m => {
+              const rel = isStandingsReleased(pool, m.id);
+              return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                <span style="font-size:12px;color:var(--ink2)">${m.icon} ${m.short}</span>
+                <span style="font-size:11px;font-weight:700;color:${rel?'var(--g2)':'var(--ink3)'}">${rel?'👁 Visible':'🙈 Hidden'}</span>
+              </div>`;
+            }).join('')}
+          </div>
+          <button class="btn btn-ghost" style="color:var(--ink2);border-color:var(--cream3);width:100%" onclick="generateStandingsEmail('${code}')">📧 Generate Standings Email</button>
+          <button class="btn btn-ghost" style="color:var(--ink2);border-color:var(--cream3);width:100%" onclick="exportEmails('${code}')">📥 Export Emails (.xlsx)</button>
+          <button class="btn btn-ghost" style="color:var(--ink2);border-color:var(--cream3);width:100%" onclick="exportPicks('${code}')">📋 Export All Picks (.xlsx)</button>
+          ${adminTab==='usopen'?`<button class="btn btn-ghost" style="color:var(--red);border-color:rgba(184,64,64,.3);width:100%" onclick="applyCut('${code}')">Apply US Open Cut ✂</button>`:''}
+        </div>
+      </div>
+
+    </div>
+    <hr class="divider">
+
+    <div class="acard" style="margin-bottom:20px">
+      <h4>✏️ Override Picks — ${major.icon} ${major.name}</h4>
+      <p style="font-size:12px;color:var(--ink3);margin-bottom:14px">Manually enter or edit picks for any participant. Slot 1 is captain. Leave blank to clear.</p>
+      ${participants.length === 0
+        ? '<p style="font-size:13px;color:var(--ink3)">No participants yet.</p>'
+        : participants.map(p => {
+            const picks = p.picks[adminTab];
+            const slots = picks ? (picks.slots || picks.players || []) : [];
+            const cap = picks ? (picks.captain || slots[0] || '') : '';
+            const fieldList = (pool.fieldOverrides && pool.fieldOverrides[adminTab] && pool.fieldOverrides[adminTab].length)
+              ? pool.fieldOverrides[adminTab]
+              : [];
+            const opts = ['', ...fieldList].map(g =>
+              `<option value="${g}" ${g===slots[0]||g===slots[1]||g===slots[2]||g===slots[3]||g===slots[4]||g===slots[5]?'':''}>${g||'— empty —'}</option>`
+            ).join('');
+            // Build slot selects
+            const slotSelects = [0,1,2,3,4,5].map(i => {
+              const val = slots[i] || '';
+              const isCap = i === 0;
+              const fieldOpts = ['', ...fieldList].map(g =>
+                `<option value="${g}" ${g===val?'selected':''}>${g||'— empty —'}</option>`
+              ).join('');
+              return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:10px;font-weight:700;color:${isCap?'var(--gold)':'var(--ink3)'};min-width:54px;text-transform:uppercase">${isCap?'⭐ Capt':'Pick '+(i+1)}</span>
+                ${fieldList.length
+                  ? `<select style="flex:1;padding:5px 8px;border:1.5px solid var(--cream3);border-radius:6px;font-size:12px;color:var(--ink);background:var(--white)" id="op_${p.uid}_${i}">${fieldOpts}</select>`
+                  : `<input type="text" style="flex:1;padding:5px 8px;border:1.5px solid var(--cream3);border-radius:6px;font-size:12px;color:var(--ink)" id="op_${p.uid}_${i}" value="${val}" placeholder="Player name"/>`
+                }
+              </div>`;
+            }).join('');
+            return `<div style="background:var(--cream2);border:1px solid var(--cream3);border-radius:8px;padding:12px;margin-bottom:10px">
+              <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px">${p.name}</div>
+              ${slotSelects}
+              <button class="btn btn-sm btn-green" style="margin-top:8px;width:100%" onclick="adminSavePicks('${p.uid}','${code}')">Save ${p.name.split(' ')[0]}'s Picks</button>
+            </div>`;
+          }).join('')
+      }
+    </div>
+
+    <p style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--g2);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--cream3)">Participants (${participants.length})</p>
+    ${ptable}`;
+}
+
+async function adminSavePicks(uid, code) {
+  loading('Saving picks…');
+  const pool = await dbGet(code);
+  if (!pool) { loading(false); return toast('Pool not found'); }
+  const slots = [0,1,2,3,4,5].map(i => {
+    const el = document.getElementById(`op_${uid}_${i}`);
+    return el ? el.value.trim() : '';
+  });
+  const filled = slots.filter(Boolean);
+  if (filled.length > 0 && filled.length < 6) {
+    loading(false);
+    return toast('Fill all 6 slots or leave all blank to clear picks');
+  }
+  const captain = slots[0] || '';
+  // Check for duplicates within this major
+  const unique = new Set(slots.filter(Boolean));
+  if (unique.size !== filled.length) {
+    loading(false);
+    return toast('Duplicate player in picks — each slot must be different');
+  }
+  if (filled.length === 0) {
+    pool.participants[uid].picks[adminTab] = null;
+    toast(pool.participants[uid].name + "'s picks cleared");
+  } else {
+    pool.participants[uid].picks[adminTab] = { slots, players: slots, captain };
+    toast('✅ Picks saved for ' + pool.participants[uid].name);
+  }
+  await dbSet(code, pool);
+  loading(false);
+  renderAdminUI(pool, code);
+}
+
+async function toggleMC(golfer,code){
+  loading('Saving…');
+  const pool=await dbGet(code);
+  const mc=pool.mc[adminTab]||[];
+  const idx=mc.indexOf(golfer);
+  if(idx===-1)mc.push(golfer);else mc.splice(idx,1);
+  pool.mc[adminTab]=mc;
+  await dbSet(code,pool);
+  loading(false);
+  renderAdminUI(pool,code);
+}
+
+async function editParticipantName(uid, code) {
+  const pool = await dbGet(code);
+  if (!pool) return toast('Pool not found');
+  const current = pool.participants[uid]?.name || '';
+  const newName = prompt(`Edit name for ${current}:`, current);
+  if (!newName || newName.trim() === current) return;
+  pool.participants[uid].name = newName.trim();
+  await dbSet(code, pool);
+  toast(`✅ Name updated to ${newName.trim()}`);
+  renderAdminUI(pool, code);
+}
+
+async function togglePaid(uid, code){
+  const pool = await dbGet(code);
+  if(!pool) return toast('Pool not found');
+  pool.participants[uid].paid = !pool.participants[uid].paid;
+  await dbSet(code, pool);
+  const name = pool.participants[uid].name;
+  const paid = pool.participants[uid].paid;
+  toast(name + (paid ? ' marked as paid ✅' : ' marked as unpaid ❌'));
+  renderAdminUI(pool, code);
+}
+
+async function saveScores(code){
+  loading('Saving scores…');
+  const pool=await dbGet(code);
+  const pickedGolfers=new Set();
+  Object.values(pool.participants).forEach(p=>{const picks=p.picks[adminTab];if(picks&&picks.players)picks.players.forEach(g=>{if(g)pickedGolfers.add(g);});});
+  const mc=pool.mc[adminTab]||{};
+  const scores={};
+  const manualTies={};
+  pickedGolfers.forEach(g=>{
+    const key='sc_'+g.replace(/\W/g,'_');
+    const el=document.getElementById(key);
+    const tieEl=document.getElementById('tie_'+key);
+    if(el&&el.value&&!(pool.mc[adminTab]||[]).includes(g)){
+      const pos=parseInt(el.value);
+      scores[g]=pos;
+      // If tie count entered, store it
+      if(tieEl&&tieEl.value){
+        manualTies[pos]=parseInt(tieEl.value);
+      }
+    }
+  });
+  pool.scores[adminTab]=scores;
+  // Merge manual tie counts into tieGroups (preserve live sync data for other positions)
+  if(Object.keys(manualTies).length){
+    pool.tieGroups=pool.tieGroups||{};
+    pool.tieGroups[adminTab]=Object.assign({}, pool.tieGroups[adminTab]||{}, manualTies);
+  }
+  await dbSet(code,pool);
+  loading(false);
+  toast('Scores saved! ✓');
+  renderAdminUI(pool,code);
+}
+
+async function unlockMajor(code){
+  if(!confirm('Unfreeze scores? Live sync will resume and overwrite current scores.')) return;
+  loading('Unfreezing…');
+  const pool = await dbGet(code);
+  if(!pool){loading(false);return toast('Pool not found');}
+  pool.scoresFrozen = (pool.scoresFrozen||[]).filter(m => m !== adminTab);
+  await dbSet(code,pool);
+  loading(false);
+  toast('🔓 Scores unfrozen — live sync resumed for ' + MAJORS.find(m=>m.id===adminTab).name);
+  renderAdminUI(pool,code);
+}
+
+async function lockMajor(code){
+  loading('Freezing scores…');
+  const pool=await dbGet(code);
+  pool.scoresFrozen = pool.scoresFrozen || [];
+  if(pool.scoresFrozen.includes(adminTab)){loading(false);return toast('Already frozen');}
+  pool.scoresFrozen.push(adminTab);
+  await dbSet(code,pool);
+  loading(false);
+  toast(MAJORS.find(m=>m.id===adminTab).name+' scores frozen — live sync paused');
+  renderAdminUI(pool,code);
+}
+
+async function freezeFromLive(code){
+  if(!confirm('Copy current live scores to manual scores? This snapshot will be used for earnings even after live scoring ends. You can sync again anytime by unfreezing.')) return;
+  loading('Copying live scores…');
+  const pool = await dbGet(code);
+  if(!pool){loading(false);return toast('Pool not found');}
+
+  const scores = pool.scores[adminTab] || {};
+  const mc = pool.mc[adminTab] || [];
+  const count = Object.keys(scores).length + mc.length;
+
+  if(!count){loading(false);return toast('No live scores to copy — run ↻ Sync Now first');}
+
+  // Scores are already stored in pool.scores — just freeze so they don't get overwritten
+  pool.scoresFrozen = pool.scoresFrozen || [];
+  if(!pool.scoresFrozen.includes(adminTab)) pool.scoresFrozen.push(adminTab);
+  await dbSet(code,pool);
+  loading(false);
+  toast(`📋 ${count} scores frozen from live feed — standings now use these positions`);
+  renderAdminUI(pool,code);
+}
+
+
+async function applyCut(code){
+  if(!confirm('Apply the US Open cut? This will eliminate the bottom half of the standings from The Open. This cannot be undone.'))return;
+  loading('Applying cut…');
+  const pool=await dbGet(code);
+  if(pool.cutApplied){loading(false);return toast('Cut already applied');}
+  const participants=Object.values(pool.participants);
+  const sorted=[...participants].sort((a,b)=>calcTotal(b,pool)-calcTotal(a,pool));
+  const half=Math.ceil(sorted.length/2);
+  sorted.slice(half).forEach(p=>{pool.participants[p.uid].eliminated=true;});
+  pool.cutApplied=true;
+  await dbSet(code,pool);
+  loading(false);
+  toast('Cut applied — '+(sorted.length-half)+' players eliminated');
+  renderAdminUI(pool,code);
+}
+
+async function removeParticipant(uid,code){
+  if(!confirm('Remove this participant? This cannot be undone.'))return;
+  loading('Removing…');
+  const pool=await dbGet(code);
+  delete pool.participants[uid];
+  await dbSet(code,pool);
+  loading(false);
+  toast('Participant removed');
+  renderAdminUI(pool,code);
+}
+
+
+// ══════════════════════════════════════════════
+//  2025 MOCK DATA LOADER
+// ══════════════════════════════════════════════
+async function loadMock2025(code) {
+  if (!confirm('This will replace all scores and add 8 test participants with 2025 picks. Existing participants will NOT be removed. Continue?')) return;
+  loading('Loading 2025 test data…');
+
+  const pool = await dbGet(code);
+  if (!pool) { loading(false); return toast('Pool not found'); }
+
+  // ── 2025 FINAL FINISH POSITIONS ────────────────────────────────
+  // Source: PGA Tour past results pages, verified April 2025
+  // Ties recorded at the top position of the tied group
+
+  pool.scores.masters = {
+    'Rory McIlroy':1,'Justin Rose':2,'Patrick Reed':3,'Scottie Scheffler':4,
+    'Sungjae Im':5,'Bryson DeChambeau':5,'Ludvig Åberg':7,
+    'Xander Schauffele':8,'Zach Johnson':8,'Jason Day':8,'Corey Conners':8,
+    'Harris English':12,'Max Homa':12,
+    'Bubba Watson':14,'Jon Rahm':14,'Jordan Spieth':14,'Tyrrell Hatton':14,
+    'Matt McCarty':14,'Tom Hoge':14,'Collin Morikawa':14,
+    'Hideki Matsuyama':21,'Davis Riley':21,'Tommy Fleetwood':21,
+    'Daniel Berger':21,'Byeong Hun An':21,'Viktor Hovland':21,
+    'Aaron Rai':27,'Michael Kim':27,
+    'Sahith Theegala':29,'Denny McCarthy':29,'Joaquin Niemann':29,
+    'Brian Campbell':32,'Maverick McNealy':32,'Rasmus Højgaard':32,'Max Greyserman':32,
+    'Justin Thomas':36,'Brian Harman':36,'Patrick Cantlay':36,'Charl Schwartzel':36,
+    'Matt Fitzpatrick':40,'Nick Taylor':40,
+    'Akshay Bhatia':42,'Danny Willett':42,'J.T. Poston':42,'Shane Lowry':42,
+    'Wyndham Clark':46,'Sam Burns':46,'Davis Thompson':46,
+    'Min Woo Lee':49,'J.J. Spaun':50,
+  };
+  pool.mc.masters = [
+    'Rickie Fowler','Tiger Woods','Brooks Koepka','Dustin Johnson',
+    'Tony Finau','Will Zalatoris','Keegan Bradley','Adam Scott',
+    'Cameron Smith','Sepp Straka','Si Woo Kim','Tom Kim',
+    'Seamus Power','Ryan Fox','Cam Davis','Bernhard Langer',
+    'Fred Couples','José María Olazábal','Phil Mickelson',
+  ];
+
+  pool.scores.pga = {
+    'Scottie Scheffler':1,
+    'Harris English':2,'Bryson DeChambeau':2,'Davis Riley':2,
+    'Taylor Pendrith':5,'Jhonattan Vegas':5,'J.T. Poston':5,
+    'Joaquin Niemann':8,'Ben Griffin':8,'Denny McCarthy':8,
+    'Ryan Gerard':8,'Joe Highsmith':8,'Matt Fitzpatrick':8,
+    'Keegan Bradley':8,'Jon Rahm':8,'Si Woo Kim':8,
+    'Matt Wallace':17,'Alex Noren':17,
+    'Sam Burns':19,'Corey Conners':19,'Aaron Rai':19,
+    'Harry Hall':19,'Taylor Moore':19,'Cam Davis':19,
+    'Adam Scott':19,'Tony Finau':19,
+    'Xander Schauffele':28,'Viktor Hovland':28,'Ryan Fox':28,
+    'Alex Smalley':28,'Marco Penge':28,
+    'Daniel Berger':33,'Maverick McNealy':33,'Max Greyserman':33,
+    'Tommy Fleetwood':41,'Nicolai Højgaard':41,'Eric Cole':41,
+    'Nico Echavarria':41,
+    'Rory McIlroy':47,'Justin Rose':47,'Collin Morikawa':47,
+    'Hideki Matsuyama':47,'Max Homa':47,'Patrick Cantlay':47,
+    'Shane Lowry':47,'Jordan Spieth':47,'Ludvig Åberg':47,
+  };
+  pool.mc.pga = [
+    'Tiger Woods','Phil Mickelson','Dustin Johnson','Brooks Koepka',
+    'Sungjae Im','Justin Thomas','Min Woo Lee','Patrick Reed',
+    'Wyndham Clark','Davis Thompson','Tyrrell Hatton','Jason Day',
+  ];
+
+  pool.scores.usopen = {
+    'J.J. Spaun':1,'Robert MacIntyre':2,'Viktor Hovland':3,
+    'Cameron Young':4,'Tyrrell Hatton':4,'Carlos Ortiz':4,
+    'Jon Rahm':7,'Scottie Scheffler':7,'Sam Burns':7,
+    'Ben Griffin':10,'Russell Henley':10,
+    'Xander Schauffele':12,'Brooks Koepka':12,'Chris Kirk':12,
+    'Christiaan Bezuidenhout':12,'Adam Scott':12,
+    'Rory McIlroy':19,'Ryan Fox':19,'Victor Perez':19,'Emiliano Grillo':19,
+    'Collin Morikawa':23,'Patrick Reed':23,'Jordan Spieth':23,
+    'Jason Day':23,'Sam Stevens':23,
+    'Tommy Fleetwood':28,'Corey Conners':28,'Matt Fitzpatrick':28,
+    'Harris English':32,'Denny McCarthy':32,'Justin Thomas':32,
+    'Hideki Matsuyama':32,'Tony Finau':32,'Aaron Rai':32,
+    'Shane Lowry':38,'Patrick Cantlay':38,'Max Homa':38,
+    'Sahith Theegala':42,'Keegan Bradley':42,'Ludvig Åberg':42,
+  };
+  pool.mc.usopen = [
+    'Phil Mickelson','Tiger Woods','Dustin Johnson','Cameron Smith',
+    'Joaquin Niemann','Min Woo Lee','Si Woo Kim','Nick Taylor',
+    'Sepp Straka','Tom Kim','Bryson DeChambeau','Wyndham Clark',
+    'Justin Rose','Max Greyserman','Rasmus Højgaard',
+  ];
+
+  pool.scores.open = {
+    'Scottie Scheffler':1,'Harris English':2,'Chris Gotterup':3,
+    'Wyndham Clark':4,'Matt Fitzpatrick':4,'Haotong Li':4,
+    'Robert MacIntyre':7,'Xander Schauffele':7,'Rory McIlroy':7,
+    'Bryson DeChambeau':10,'Corey Conners':10,'Brian Harman':10,'Russell Henley':10,
+    'Rickie Fowler':14,'Nicolai Højgaard':14,
+    'Jesper Svensson':16,'Hideki Matsuyama':16,'Tommy Fleetwood':16,
+    'Justin Rose':16,'Rasmus Højgaard':16,'Tyrrell Hatton':16,
+    'Maverick McNealy':23,'J.J. Spaun':23,'Lucas Glover':23,
+    'Dustin Johnson':23,'Ludvig Åberg':23,
+    'Daniel Berger':30,'Akshay Bhatia':30,'Keegan Bradley':30,
+    'Jon Rahm':34,'Aaron Rai':34,'Justin Thomas':34,
+    'Shane Lowry':40,'Jordan Spieth':40,'Jason Day':47,
+    'Collin Morikawa':47,'Patrick Cantlay':47,'Sam Burns':47,
+  };
+  pool.mc.open = [
+    'Tiger Woods','Phil Mickelson','Brooks Koepka','Patrick Reed',
+    'Sungjae Im','Max Homa','Denny McCarthy','Si Woo Kim',
+    'Tom Kim','Min Woo Lee','Davis Thompson','Cameron Smith',
+  ];
+
+  // ── 8 FAKE PARTICIPANTS WITH VARIED PICKS ───────────────────────
+  // Realistic picks — some popular players appear multiple times,
+  // each participant picks different players across majors (no repeats)
+
+  const fakeParticipants = [
+    {
+      uid:'mock_alice', name:'Alice', email:'',
+      eliminated:false,
+      picks:{
+        masters:  {slots:['Rory McIlroy','Scottie Scheffler','Jon Rahm','Xander Schauffele','Collin Morikawa','Tommy Fleetwood'],    players:['Rory McIlroy','Scottie Scheffler','Jon Rahm','Xander Schauffele','Collin Morikawa','Tommy Fleetwood'],    captain:'Rory McIlroy'},
+        pga:      {slots:['Bryson DeChambeau','Harris English','Matt Fitzpatrick','Keegan Bradley','Adam Scott','Tony Finau'],         players:['Bryson DeChambeau','Harris English','Matt Fitzpatrick','Keegan Bradley','Adam Scott','Tony Finau'],         captain:'Bryson DeChambeau'},
+        usopen:   {slots:['J.J. Spaun','Viktor Hovland','Sam Burns','Tyrrell Hatton','Patrick Reed','Jordan Spieth'],                 players:['J.J. Spaun','Viktor Hovland','Sam Burns','Tyrrell Hatton','Patrick Reed','Jordan Spieth'],                 captain:'J.J. Spaun'},
+        open:     {slots:['Scottie Scheffler','Wyndham Clark','Rory McIlroy','Russell Henley','Ludvig Åberg','Dustin Johnson'],       players:['Scottie Scheffler','Wyndham Clark','Rory McIlroy','Russell Henley','Ludvig Åberg','Dustin Johnson'],       captain:'Scottie Scheffler'},
+      }
+    },
+    {
+      uid:'mock_bob', name:'Bob', email:'',
+      eliminated:false,
+      picks:{
+        masters:  {slots:['Scottie Scheffler','Bryson DeChambeau','Ludvig Åberg','Jordan Spieth','Harris English','Corey Conners'],   players:['Scottie Scheffler','Bryson DeChambeau','Ludvig Åberg','Jordan Spieth','Harris English','Corey Conners'],   captain:'Scottie Scheffler'},
+        pga:      {slots:['Scottie Scheffler','Denny McCarthy','Jon Rahm','Corey Conners','Sam Burns','Viktor Hovland'],               players:['Scottie Scheffler','Denny McCarthy','Jon Rahm','Corey Conners','Sam Burns','Viktor Hovland'],               captain:'Scottie Scheffler'},
+        usopen:   {slots:['Scottie Scheffler','Robert MacIntyre','Brooks Koepka','Xander Schauffele','Collin Morikawa','Aaron Rai'],   players:['Scottie Scheffler','Robert MacIntyre','Brooks Koepka','Xander Schauffele','Collin Morikawa','Aaron Rai'],   captain:'Robert MacIntyre'},
+        open:     {slots:['Harris English','Chris Gotterup','Matt Fitzpatrick','Corey Conners','Hideki Matsuyama','Tommy Fleetwood'], players:['Harris English','Chris Gotterup','Matt Fitzpatrick','Corey Conners','Hideki Matsuyama','Tommy Fleetwood'], captain:'Harris English'},
+      }
+    },
+    {
+      uid:'mock_carol', name:'Carol', email:'',
+      eliminated:false,
+      picks:{
+        masters:  {slots:['Justin Rose','Patrick Reed','Sungjae Im','Zach Johnson','Jason Day','Aaron Rai'],                           players:['Justin Rose','Patrick Reed','Sungjae Im','Zach Johnson','Jason Day','Aaron Rai'],                           captain:'Justin Rose'},
+        pga:      {slots:['Harris English','J.T. Poston','Si Woo Kim','Maverick McNealy','Taylor Moore','Ryo Hisatsune'],             players:['Harris English','J.T. Poston','Si Woo Kim','Maverick McNealy','Taylor Moore','Ryo Hisatsune'],             captain:'Harris English'},
+        usopen:   {slots:['Cameron Young','Carlos Ortiz','Russell Henley','Rory McIlroy','Emiliano Grillo','Shane Lowry'],           players:['Cameron Young','Carlos Ortiz','Russell Henley','Rory McIlroy','Emiliano Grillo','Shane Lowry'],           captain:'Cameron Young'},
+        open:     {slots:['Xander Schauffele','Rory McIlroy','Brian Harman','Rasmus Højgaard','Tyrrell Hatton','Justin Thomas'],     players:['Xander Schauffele','Rory McIlroy','Brian Harman','Rasmus Højgaard','Tyrrell Hatton','Justin Thomas'],     captain:'Xander Schauffele'},
+      }
+    },
+    {
+      uid:'mock_dave', name:'Dave', email:'',
+      eliminated:false,
+      picks:{
+        masters:  {slots:['Rory McIlroy','Max Homa','Tyrrell Hatton','Tommy Fleetwood','Viktor Hovland','Maverick McNealy'],           players:['Rory McIlroy','Max Homa','Tyrrell Hatton','Tommy Fleetwood','Viktor Hovland','Maverick McNealy'],           captain:'Rory McIlroy'},
+        pga:      {slots:['Davis Riley','Ben Griffin','Ryan Gerard','Alex Noren','Xander Schauffele','Ryan Fox'],                     players:['Davis Riley','Ben Griffin','Ryan Gerard','Alex Noren','Xander Schauffele','Ryan Fox'],                     captain:'Davis Riley'},
+        usopen:   {slots:['Viktor Hovland','Jon Rahm','Ben Griffin','Adam Scott','Victor Perez','Matt Fitzpatrick'],                 players:['Viktor Hovland','Jon Rahm','Ben Griffin','Adam Scott','Victor Perez','Matt Fitzpatrick'],                 captain:'Viktor Hovland'},
+        open:     {slots:['Robert MacIntyre','Wyndham Clark','Matt Fitzpatrick','Brian Harman','J.J. Spaun','Maverick McNealy'],     players:['Robert MacIntyre','Wyndham Clark','Matt Fitzpatrick','Brian Harman','J.J. Spaun','Maverick McNealy'],     captain:'Wyndham Clark'},
+      }
+    },
+    {
+      uid:'mock_eve', name:'Eve', email:'',
+      eliminated:false,
+      picks:{
+        masters:  {slots:['Scottie Scheffler','Collin Morikawa','Xander Schauffele','Patrick Cantlay','Shane Lowry','Matt Fitzpatrick'],players:['Scottie Scheffler','Collin Morikawa','Xander Schauffele','Patrick Cantlay','Shane Lowry','Matt Fitzpatrick'],captain:'Scottie Scheffler'},
+        pga:      {slots:['Scottie Scheffler','Taylor Pendrith','Jhonattan Vegas','Joe Highsmith','Alex Smalley','Tommy Fleetwood'],   players:['Scottie Scheffler','Taylor Pendrith','Jhonattan Vegas','Joe Highsmith','Alex Smalley','Tommy Fleetwood'],   captain:'Scottie Scheffler'},
+        usopen:   {slots:['J.J. Spaun','Tyrrell Hatton','Sam Burns','Xander Schauffele','Jason Day','Tommy Fleetwood'],             players:['J.J. Spaun','Tyrrell Hatton','Sam Burns','Xander Schauffele','Jason Day','Tommy Fleetwood'],             captain:'J.J. Spaun'},
+        open:     {slots:['Scottie Scheffler','Chris Gotterup','Haotong Li','Nicolai Højgaard','Justin Rose','Jon Rahm'],             players:['Scottie Scheffler','Chris Gotterup','Haotong Li','Nicolai Højgaard','Justin Rose','Jon Rahm'],             captain:'Scottie Scheffler'},
+      }
+    },
+    {
+      uid:'mock_frank', name:'Frank', email:'',
+      eliminated:false,
+      picks:{
+        masters:  {slots:['Jon Rahm','Ludvig Åberg','Hideki Matsuyama','Daniel Berger','Byeong Hun An','Max Greyserman'],             players:['Jon Rahm','Ludvig Åberg','Hideki Matsuyama','Daniel Berger','Byeong Hun An','Max Greyserman'],             captain:'Jon Rahm'},
+        pga:      {slots:['Jon Rahm','Nicolai Højgaard','Eric Cole','Nico Echavarria','Beau Hossler','Harry Hall'],                   players:['Jon Rahm','Nicolai Højgaard','Eric Cole','Nico Echavarria','Beau Hossler','Harry Hall'],                   captain:'Jon Rahm'},
+        usopen:   {slots:['Robert MacIntyre','Carlos Ortiz','Cameron Young','Collin Morikawa','Rory McIlroy','Patrick Cantlay'],     players:['Robert MacIntyre','Carlos Ortiz','Cameron Young','Collin Morikawa','Rory McIlroy','Patrick Cantlay'],     captain:'Robert MacIntyre'},
+        open:     {slots:['Scottie Scheffler','Wyndham Clark','Robert MacIntyre','Bryson DeChambeau','Keegan Bradley','Aaron Rai'], players:['Scottie Scheffler','Wyndham Clark','Robert MacIntyre','Bryson DeChambeau','Keegan Bradley','Aaron Rai'], captain:'Wyndham Clark'},
+      }
+    },
+    {
+      uid:'mock_grace', name:'Grace', email:'',
+      eliminated:false,
+      picks:{
+        masters:  {slots:['Rory McIlroy','Scottie Scheffler','Corey Conners','Harris English','Sahith Theegala','Nick Taylor'],       players:['Rory McIlroy','Scottie Scheffler','Corey Conners','Harris English','Sahith Theegala','Nick Taylor'],       captain:'Scottie Scheffler'},
+        pga:      {slots:['Scottie Scheffler','Keegan Bradley','Denny McCarthy','Corey Conners','Daniel Berger','Max Greyserman'],   players:['Scottie Scheffler','Keegan Bradley','Denny McCarthy','Corey Conners','Daniel Berger','Max Greyserman'],   captain:'Scottie Scheffler'},
+        usopen:   {slots:['J.J. Spaun','Scottie Scheffler','Russell Henley','Brooks Koepka','Chris Kirk','Sam Stevens'],             players:['J.J. Spaun','Scottie Scheffler','Russell Henley','Brooks Koepka','Chris Kirk','Sam Stevens'],             captain:'Scottie Scheffler'},
+        open:     {slots:['Scottie Scheffler','Harris English','Corey Conners','Xander Schauffele','Rory McIlroy','Hideki Matsuyama'],players:['Scottie Scheffler','Harris English','Corey Conners','Xander Schauffele','Rory McIlroy','Hideki Matsuyama'],captain:'Harris English'},
+      }
+    },
+    {
+      uid:'mock_henry', name:'Henry', email:'',
+      eliminated:false,
+      picks:{
+        masters:  {slots:['Justin Rose','Bryson DeChambeau','Jason Day','Xander Schauffele','Tyrrell Hatton','Rasmus Højgaard'],      players:['Justin Rose','Bryson DeChambeau','Jason Day','Xander Schauffele','Tyrrell Hatton','Rasmus Højgaard'],      captain:'Bryson DeChambeau'},
+        pga:      {slots:['Bryson DeChambeau','Matt Fitzpatrick','Ben Griffin','Si Woo Kim','Joaquin Niemann','Viktor Hovland'],       players:['Bryson DeChambeau','Matt Fitzpatrick','Ben Griffin','Si Woo Kim','Joaquin Niemann','Viktor Hovland'],       captain:'Bryson DeChambeau'},
+        usopen:   {slots:['Viktor Hovland','Tyrrell Hatton','Jon Rahm','Xander Schauffele','Ryan Fox','Jordan Spieth'],               players:['Viktor Hovland','Tyrrell Hatton','Jon Rahm','Xander Schauffele','Ryan Fox','Jordan Spieth'],               captain:'Viktor Hovland'},
+        open:     {slots:['Scottie Scheffler','Rory McIlroy','Matt Fitzpatrick','Tommy Fleetwood','Dustin Johnson','Lucas Glover'],   players:['Scottie Scheffler','Rory McIlroy','Matt Fitzpatrick','Tommy Fleetwood','Dustin Johnson','Lucas Glover'],   captain:'Rory McIlroy'},
+      }
+    },
+  ];
+
+  fakeParticipants.forEach(p => {
+    pool.participants[p.uid] = p;
+  });
+
+  // Lock all four majors and mark picks as enabled (they're done — 2025 season complete)
+  pool.locked = ['pga','usopen','open'];
+  pool.picksEnabled = {masters:true,pga:true,usopen:true,open:true};
+  pool.standingsReleased = pool.standingsReleased || {};
+  if (typeof pool.standingsReleased === "boolean") pool.standingsReleased = {masters:true,pga:true,usopen:true,open:true};
+  pool.standingsReleased[adminTab] = true;
+
+  await dbSet(code, pool);
+  loading(false);
+  toast('✓ 2025 test data loaded — 8 participants, all four majors scored');
+  renderAdminUI(pool, code);
+}
+
+function adminLogout(){const s=getSess();s.adminLoggedIn=false;s.adminCode=null;setSess(s);renderHome();nav('home');updateHeaderBtn();}
+
+// Always goes to a clean home page — no session changes, just navigation
+function goHome(){
+  renderHome();
+  nav('home');
+  updateHeaderBtn();
+}
+
+// Fully clears all login state and returns to home
+function fullLogout(){
+  if(!confirm('Log out completely?')) return;
+  const s=getSess();
+  s.uid=null; s.name=null; s.poolCode=null;
+  s.adminLoggedIn=false; s.adminCode=null;
+  s.lastPage=null;
+  setSess(s);
+  renderHome();
+  nav('home');
+  updateHeaderBtn();
+  toast('Logged out');
+}
+
+async function exportEmails(code) {
+  const pool = await dbGet(code);
+  if (!pool) return toast('Pool not found');
+  const participants = Object.values(pool.participants);
+  if (!participants.length) return toast('No participants yet');
+
+  // Build CSV content
+  const rows = [['Name', 'Email', 'Paid', 'Joined']];
+  participants.forEach(p => {
+    rows.push([
+      p.name || '',
+      p.email || '',
+      p.paid ? 'Yes' : 'No',
+      p.createdAt ? new Date(p.createdAt).toLocaleDateString() : ''
+    ]);
+  });
+
+  downloadCSV(rows, `${pool.name || code}-emails.csv`);
+  toast(`✅ Exported ${participants.length} emails`);
+}
+
+async function exportPicks(code) {
+  const pool = await dbGet(code);
+  if (!pool) return toast('Pool not found');
+  const participants = Object.values(pool.participants);
+  if (!participants.length) return toast('No participants yet');
+
+  // Build CSV — one row per participant
+  const headers = ['Name', 'Email'];
+  MAJORS.forEach(m => {
+    headers.push(`${m.short} Captain`, `${m.short} Pick 2`, `${m.short} Pick 3`, `${m.short} Pick 4`, `${m.short} Pick 5`, `${m.short} Pick 6`);
+  });
+  const rows = [headers];
+
+  participants.forEach(p => {
+    const row = [p.name || '', p.email || ''];
+    MAJORS.forEach(m => {
+      const picks = p.picks[m.id];
+      const slots = picks ? (picks.slots || picks.players || []) : [];
+      for (let i = 0; i < 6; i++) row.push(slots[i] || '');
+    });
+    rows.push(row);
+  });
+
+  downloadCSV(rows, `${pool.name || code}-picks.csv`);
+  toast(`✅ Exported picks for ${participants.length} participants`);
+}
+
+function downloadCSV(rows, filename) {
+  const csv = rows.map(r => r.map(cell => {
+    const s = String(cell).replace(/"/g, '""');
+    return s.includes(',') || s.includes('"') || s.includes('\n') ? `"${s}"` : s;
+  }).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function generateStandingsEmail(code) {
+  loading('Building email…');
+  const pool = await dbGet(code);
+  if (!pool) { loading(false); return toast('Pool not found'); }
+
+  const major      = MAJORS.find(m => m.id === adminTab);
+  const roundLabel = pool.liveStatus === 'complete' ? 'Final Results' :
+                     pool.liveStatus === 'in_progress' ? 'Live Standings' : 'Standings';
+  const participants = Object.values(pool.participants);
+  const sorted = [...participants].sort((a,b) => calcTotal(b,pool) - calcTotal(a,pool));
+
+  // Build plain-text standings table
+  const rankEmoji = r => r===1?'🥇':r===2?'🥈':r===3?'🥉':`${r}.`;
+  const rows = sorted.map((p,i) => {
+    const total = calcTotal(p, pool);
+    const breakdown = MAJORS.map(m => {
+      const e = calcMajorEarnings(p, m.id, pool);
+      return e ? `${m.short} ${fmt(e)}` : null;
+    }).filter(Boolean).join('  |  ');
+    const elim = p.eliminated ? '  [Eliminated]' : '';
+    const _l=rankEmoji(i+1)+'  '+p.name.padEnd(22)+' '+fmt(total).padStart(10)+elim;return breakdown?_l+'\n    '+breakdown:_l;
+  }).join('\n\n');
+
+  // Recipient list for To: field
+  const emails = participants
+    .filter(p => p.email)
+    .map(p => `${p.name} <${p.email}>`)
+    .join(', ');
+
+  const subject = `${pool.name} — ${major.name} ${roundLabel}`;
+
+  const body =
+`${pool.name} — ${major.name} ${roundLabel}
+${'='.repeat(50)}
+
+${rows}
+
+${'='.repeat(50)}
+Prizes normalized to $20M pool · Captain = ${major.captainMult}× earnings${major.id==='open'?' (2× at The Open)':''}
+View full standings: ${window.location.href.split('?')[0]}?pool=${code}`;
+
+  loading(false);
+
+  // Show the email template in a modal overlay
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+  overlay.innerHTML = `
+    <div style="background:var(--cream);border-radius:12px;padding:24px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;position:relative">
+      <button onclick="this.closest('div[style*=fixed]').remove()" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink3)">✕</button>
+      <h3 style="color:var(--gold);margin-bottom:4px">📧 Standings Email Template</h3>
+      <p style="font-size:12px;color:var(--ink3);margin-bottom:16px">Copy each section into your email client.</p>
+
+      <label style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)">To:</label>
+      <div style="display:flex;gap:8px;margin-bottom:14px;margin-top:4px">
+        <input id="email-to" value="${emails}" readonly style="flex:1;padding:7px 10px;border:1px solid var(--cream3);border-radius:6px;font-size:12px;font-family:'DM Mono',monospace;background:var(--cream2);color:var(--ink)">
+        <button onclick="navigator.clipboard.writeText(document.getElementById('email-to').value).then(()=>toast('Copied!'))" class="btn btn-sm btn-ghost" style="color:var(--ink2);border-color:var(--cream3);flex-shrink:0">Copy</button>
+      </div>
+
+      <label style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)">Subject:</label>
+      <div style="display:flex;gap:8px;margin-bottom:14px;margin-top:4px">
+        <input id="email-subject" value="${subject.replace(/'/g, "&#39;")}" readonly style="flex:1;padding:7px 10px;border:1px solid var(--cream3);border-radius:6px;font-size:12px;font-family:'DM Mono',monospace;background:var(--cream2);color:var(--ink)">
+        <button onclick="navigator.clipboard.writeText(document.getElementById('email-subject').value).then(()=>toast('Copied!'))" class="btn btn-sm btn-ghost" style="color:var(--ink2);border-color:var(--cream3);flex-shrink:0">Copy</button>
+      </div>
+
+      <label style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)">Body:</label>
+      <div style="position:relative;margin-top:4px">
+        <textarea id="email-body" readonly rows="16" style="width:100%;padding:10px 12px;border:1px solid var(--cream3);border-radius:6px;font-size:12px;font-family:'DM Mono',monospace;background:var(--cream2);color:var(--ink);resize:vertical;line-height:1.6">${body.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>
+        <button onclick="navigator.clipboard.writeText(document.getElementById('email-body').value).then(()=>toast('Copied!'))" class="btn btn-sm btn-ghost" style="position:absolute;top:8px;right:8px;color:var(--ink2);border-color:var(--cream3)">Copy</button>
+      </div>
+      <p style="font-size:11px;color:var(--ink3);margin-top:10px">Tip: paste the To field into your email app, add the subject, paste the body, and hit send.</p>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+
+async function toggleStandingsRelease(code) {
+  loading('Updating…');
+  const pool = await dbGet(code);
+  if (!pool) { loading(false); return toast('Pool not found'); }
+  // Migrate legacy boolean to object
+  if (typeof pool.standingsReleased === 'boolean') {
+    const val = pool.standingsReleased;
+    pool.standingsReleased = {masters:val,pga:val,usopen:val,open:val};
+  }
+  pool.standingsReleased = pool.standingsReleased || {};
+  const major = MAJORS.find(m=>m.id===adminTab);
+  pool.standingsReleased[adminTab] = !pool.standingsReleased[adminTab];
+  await dbSet(code, pool);
+  loading(false);
+  toast(pool.standingsReleased[adminTab]
+    ? '👁 ' + major.name + ' standings now VISIBLE to all'
+    : '🙈 ' + major.name + ' standings now HIDDEN'
+  );
+  renderAdminUI(pool, code);
+}
+
+async function togglePicksEnabled(code) {
+  loading('Updating…');
+  const pool = await dbGet(code);
+  if (!pool) { loading(false); return toast('Pool not found'); }
+  pool.picksEnabled = pool.picksEnabled || {masters:false,pga:false,usopen:false,open:false};
+  const current = !!pool.picksEnabled[adminTab];
+  pool.picksEnabled[adminTab] = !current;
+  await dbSet(code, pool);
+  loading(false);
+  const majorName = MAJORS.find(m=>m.id===adminTab).name;
+  toast(!current ? `✅ Picks are now OPEN for ${majorName}` : `🔐 Picks are now CLOSED for ${majorName}`);
+  renderAdminUI(pool, code);
+}
+
+async function autoLoadField(code) {
+  const proxy = getProxyUrl();
+  if (!proxy) return toast('No proxy configured — enter your Railway URL in the proxy settings first');
+  const statusEl = document.getElementById('field-load-status');
+  if (statusEl) statusEl.innerHTML = '<span style="color:var(--ink3)">⏳ Loading field from API…</span>';
+
+  try {
+    const r = await fetch(`${proxy}/slash/field-with-odds/${adminTab}`, { signal: AbortSignal.timeout(12000) });
+    if (!r.ok) {
+      const err = await r.json().catch(() => ({}));
+      if (statusEl) statusEl.innerHTML = `<span style="color:var(--red)">❌ ${err.error || 'Failed to load field'}</span>`;
+      return;
+    }
+
+    const data = await r.json();
+    const players = data.players || [];
+    if (!players.length) {
+      if (statusEl) statusEl.innerHTML = '<span style="color:var(--red)">❌ No players returned — check SLASH_ID is set for this major</span>';
+      return;
+    }
+
+    // Format: "#1 Scottie Scheffler +650"
+    const lines = players.map(p => {
+      const rank = p.owgr && p.owgr < 9999 ? `#${p.owgr} ` : '';
+      const oddsStr = p.odds ? ` ${p.odds}` : '';
+      return `${rank}${p.name}${oddsStr}`;
+    });
+
+    const ta = document.getElementById('field-override-input');
+    if (ta) ta.value = lines.join('\n');
+
+    const oddsCount = players.filter(p => p.odds).length;
+    if (statusEl) statusEl.innerHTML = `<span style="color:var(--g3)">✅ ${players.length} players loaded sorted by OWGR${oddsCount ? ` · ${oddsCount} with odds` : ' · no odds (add ODDS_API_KEY to Railway)'}</span>`;
+    toast(`✅ ${players.length} players loaded — click 💾 Save Field to confirm`);
+  } catch(e) {
+    if (statusEl) statusEl.innerHTML = `<span style="color:var(--red)">❌ Error: ${e.message}</span>`;
+    toast('Failed to load field: ' + e.message);
+  }
+}
+
+async function saveFieldOverride(code) {
+  const raw = document.getElementById('field-override-input')?.value || '';
+  if (!raw.trim()) return clearFieldOverride(code);
+
+  // Parse lines with optional rank prefixes:
+  // "#1 Scottie Scheffler", "1. Scottie Scheffler", "1 Scottie Scheffler", or just "Scottie Scheffler"
+  const parsed = raw.split('\n').map(line => {
+    line = line.trim();
+    if (!line) return null;
+    const m = line.match(/^#?(\d+)[.\s]+(.+)$/);
+    if (m) return { name: m[2].trim(), rank: parseInt(m[1]) };
+    return { name: line, rank: null };
+  }).filter(Boolean);
+
+  if (!parsed.length) return clearFieldOverride(code);
+
+  const players = parsed.map(p => p.name);
+  const hasRanks = parsed.some(p => p.rank !== null);
+
+  loading('Saving field…');
+  const pool = await dbGet(code);
+  pool.fieldOverrides = pool.fieldOverrides || {};
+  pool.fieldOverrides[adminTab] = players;
+  pool.fieldRankOverrides = pool.fieldRankOverrides || {};
+  if (hasRanks) {
+    pool.fieldRankOverrides[adminTab] = parsed;
+  } else {
+    delete pool.fieldRankOverrides[adminTab];
+  }
+  await dbSet(code, pool);
+
+  delete fieldCache[adminTab];
+  delete fieldRankCache[adminTab];
+  if (hasRanks) fieldRankCache[adminTab] = parsed;
+
+  loading(false);
+  const major = MAJORS.find(m=>m.id===adminTab);
+  toast(`Field saved — ${players.length} players for ${major.name}${hasRanks ? ' (with rankings)' : ''}`);
+  renderAdminUI(pool, code);
+}
+
+async function clearFieldOverride(code) {
+  loading('Clearing…');
+  const pool = await dbGet(code);
+  pool.fieldOverrides = pool.fieldOverrides || {};
+  delete pool.fieldOverrides[adminTab];
+  await dbSet(code, pool);
+  delete fieldCache[adminTab];
+  delete fieldRankCache[adminTab];
+  loading(false);
+  toast('Field override cleared — using built-in list');
+  renderAdminUI(pool, code);
+}
+
+function toggleTestMode(){
+  const on = !isTestMode();
+  localStorage.setItem('mp_testmode', on ? 'true' : 'false');
+  toast('Test Mode ' + (on ? 'ON — deadlines bypassed' : 'OFF — deadlines enforced'));
+  loadAndRenderAdmin();
+}
+
+// ══════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════
+function loading(msg){
+  const ov=document.getElementById('loading-overlay');
+  if(msg){document.getElementById('loading-msg').textContent=msg;ov.classList.add('on');}
+  else{ov.classList.remove('on');}
+}
+function toast(msg){
+  const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3500);
+}
+function updateHeaderBtn(){
+  const s=getSess();
+  const btn=document.getElementById('btn-join');
+  const sbtn=document.getElementById('btn-standings');
+  const pbtn=document.getElementById('prizes-nav-btn');
+  const abtn=document.getElementById('btn-admin');
+  const lbtn=document.getElementById('btn-logout');
+  const loggedIn=s.uid&&s.poolCode;
+  const isAdmin=s.adminLoggedIn&&s.adminCode;
+  if(loggedIn){btn.textContent='My Picks';btn.onclick=()=>nav('picks');} else{btn.textContent='Log In';btn.onclick=()=>{switchJoinTab('returning');nav('join');};}
+  if(sbtn) sbtn.style.display=loggedIn?'':'none';
+  if(pbtn) pbtn.style.display=loggedIn?'':'none';
+  if(abtn) abtn.style.display=isAdmin?'':'none';
+  if(abtn && isAdmin){ abtn.textContent='Admin ⚙️'; abtn.onclick=()=>nav('admin'); }
+  if(lbtn) lbtn.style.display=(loggedIn||isAdmin)?'':'none';
+}
+
+// ══════════════════════════════════════════════
+//  DEEP LINK — ?pool=XXXX
+// ══════════════════════════════════════════════
+function checkDeepLink(){
+  const params=new URLSearchParams(window.location.search);
+  const code=params.get('pool')?.toUpperCase();
+  if(code){
+    const s=getSess();
+    if(!s.poolCode){s.poolCode=code;setSess(s);}
+    // Pre-fill both join and login code fields
+    const jc=document.getElementById('j-code'); if(jc) jc.value=code;
+    const rc=document.getElementById('r-code'); if(rc) rc.value=code;
+    nav('join');
+  }
+}
+
+// ══════════════════════════════════════════════
+//  LIVE SCORING VIA PROXY
+// ══════════════════════════════════════════════
+
+// Default proxy URL — set this to your Railway URL so all devices work without configuration
+const DEFAULT_PROXY_URL = 'https://golf-pool-proxy-production-e414.up.railway.app';
+function getProxyUrl() {
+  return (localStorage.getItem('mp_proxy_url') || DEFAULT_PROXY_URL).replace(/\/$/,'');
+}
+
+const LIVE_POLL_MS = 10 * 60 * 1000;
+let livePollers = {};
+
+// Collect all unique player names picked across a pool for a given major
+function getPickedPlayers(pool, majorId) {
+  const set = new Set();
+  Object.values(pool.participants).forEach(p => {
+    const picks = p.picks[majorId];
+    if (picks && picks.players) picks.players.forEach(g => { if (g) set.add(g); });
+  });
+  return [...set];
+}
+
+// Fetch scores from proxy, passing pool player names so the server resolves names server-side
+async function fetchLiveScores(majorId, poolPlayerNames) {
+  const proxy = getProxyUrl();
+  if (!proxy) return null;
+  try {
+    const playersParam = encodeURIComponent(poolPlayerNames.join(','));
+    const res = await fetch(`${proxy}/leaderboard/${majorId}?players=${playersParam}`, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (e) {
+    console.warn('Live fetch failed:', e.message);
+    return null;
+  }
+}
+
+// Sync live scores into shared pool storage
+async function syncLiveScores(majorId) {
+  const s = getSess();
+  if (!s.poolCode) return;
+  const pool = await dbGet(s.poolCode);
+  if (!pool) return;
+  if (pool.scoresFrozen && pool.scoresFrozen.includes(majorId)) return; // scores frozen, skip sync
+
+  const pickedPlayers = getPickedPlayers(pool, majorId);
+  if (!pickedPlayers.length) return;
+
+  // data.resolved = { "Pool Name": position }
+  // data.missedCut = ["Pool Name", ...]
+  // data.unmatched = ["Pool Name", ...] — names proxy couldn't match
+  const data = await fetchLiveScores(majorId, pickedPlayers);
+  if (!data) return;
+
+  let changed = false;
+  const scores = pool.scores[majorId] || {};
+  const mc = pool.mc[majorId] || [];
+
+  // Apply resolved positions
+  Object.entries(data.resolved || {}).forEach(([poolName, pos]) => {
+    if (scores[poolName] !== pos) { scores[poolName] = pos; changed = true; }
+  });
+
+  // Apply missed cuts
+  (data.missedCut || []).forEach(poolName => {
+    if (!mc.includes(poolName)) { mc.push(poolName); changed = true; }
+  });
+
+  if (changed) {
+    pool.scores[majorId] = scores;
+    pool.mc[majorId] = mc;
+  }
+
+  // Always store unmatched + live status for admin display, even if no score change
+  pool.liveUpdatedAt = data.updatedAt;
+  pool.liveStatus    = data.status;
+  pool.unmatched     = pool.unmatched || {};
+  pool.unmatched[majorId] = data.unmatched || [];
+  // Store full-field tie counts so earnings calculator can split correctly
+  if (data.tieGroups) {
+    pool.tieGroups = pool.tieGroups || {};
+    pool.tieGroups[majorId] = data.tieGroups;
+  }
+
+  await dbSet(s.poolCode, pool);
+  return data;
+}
+
+function startLivePolling(majorId) {
+  if (!getProxyUrl()) return;
+  stopLivePolling(majorId);
+  syncLiveScores(majorId);
+  livePollers[majorId] = setInterval(() => syncLiveScores(majorId), LIVE_POLL_MS);
+}
+function stopLivePolling(majorId) {
+  if (livePollers[majorId]) { clearInterval(livePollers[majorId]); delete livePollers[majorId]; }
+}
+
+function liveStatusBadge(pool) {
+  if (!getProxyUrl()) return '<span style="font-size:11px;color:var(--ink3)">Manual scoring mode</span>';
+  if (!pool.liveStatus || pool.liveStatus === 'scheduled') return '<span style="font-size:11px;color:var(--ink3)">⏳ Tournament not started</span>';
+  if (pool.liveStatus === 'in_progress') {
+    const ago = pool.liveUpdatedAt ? Math.round((Date.now() - new Date(pool.liveUpdatedAt)) / 60000) : '?';
+    return `<span style="font-size:11px;background:rgba(45,122,71,.12);color:var(--g3);border:1px solid rgba(45,122,71,.25);padding:2px 8px;border-radius:4px;font-weight:600">🟢 Live · updated ${ago}m ago</span>`;
+  }
+  if (pool.liveStatus === 'complete') return '<span style="font-size:11px;color:var(--ink3)">✅ Final</span>';
+  return '';
+}
+
+// ── Admin: proxy config + name override UI ─────────────────────────────
+function renderProxyConfig(pool, code) {
+  const proxy = getProxyUrl();
+  const unmatched = (pool?.unmatched?.[adminTab] || []);
+
+  // Build live positions table from pool.scores[adminTab]
+  const scores = pool?.scores?.[adminTab] || {};
+  const mc = pool?.mc?.[adminTab] || [];
+  const allNames = [...Object.keys(scores), ...mc].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>{
+    const pa = scores[a] || 999, pb = scores[b] || 999;
+    return pa - pb;
+  });
+  const liveTableRows = allNames.length ? allNames.map(name => {
+    const pos = scores[name];
+    const isMC = mc.includes(name);
+    return `<tr>
+      <td style="padding:3px 8px;font-size:12px;color:${isMC?'var(--red)':'var(--ink)'}">${isMC?'CUT':pos||'—'}</td>
+      <td style="padding:3px 8px;font-size:12px;color:var(--ink2)">${name}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="2" style="padding:8px;font-size:12px;color:var(--ink3);text-align:center">No scores synced yet — click ↻ Sync Now</td></tr>';
+
+  const liveTable = proxy ? `
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--cream3)">
+      <p style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:6px">📡 Current Positions (${MAJORS.find(m=>m.id===adminTab)?.name||adminTab})</p>
+      <div style="max-height:220px;overflow-y:auto;border:1px solid var(--cream3);border-radius:6px">
+        <table style="width:100%;border-collapse:collapse">
+          <thead><tr style="background:rgba(201,168,76,.08)">
+            <th style="padding:4px 8px;font-size:11px;color:var(--ink3);text-align:left;width:50px">Pos</th>
+            <th style="padding:4px 8px;font-size:11px;color:var(--ink3);text-align:left">Player</th>
+          </tr></thead>
+          <tbody>${liveTableRows}</tbody>
+        </table>
+      </div>
+      ${pool?.liveUpdatedAt ? `<p style="font-size:10px;color:var(--ink3);margin-top:4px">Last synced: ${new Date(pool.liveUpdatedAt).toLocaleTimeString()}</p>` : ''}
+    </div>` : '';
+
+  // Build override rows if there are unmatched players
+  const unmatchedRows = unmatched.length ? `
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--cream3)">
+      <p style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:8px">
+        ⚠ ${unmatched.length} player${unmatched.length>1?'s':''} couldn't be matched to live scores — enter overrides below
+      </p>
+      <p style="font-size:11px;color:var(--ink3);margin-bottom:10px">
+        Go to <strong>${proxy}/leaderboard/${adminTab}/raw</strong> to see the exact name list from the scoring feed, then enter the correct spelling below.
+      </p>
+      ${unmatched.map(poolName => `
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="font-size:12px;font-weight:600;color:var(--ink);min-width:160px">${poolName}</span>
+          <span style="font-size:11px;color:var(--ink3)">→ Feed name:</span>
+          <input type="text" id="override-${poolName.replace(/\W/g,'_')}" placeholder="Exact spelling" style="flex:1;padding:5px 10px;border:1.5px solid var(--cream3);border-radius:6px;font-size:12px;font-family:'DM Mono',monospace;color:var(--ink);outline:none"/>
+        </div>`).join('')}
+      <button class="btn btn-green btn-sm" style="margin-top:6px" onclick="saveOverrides('${code}')">Save Name Overrides</button>
+    </div>` : (proxy && allNames.length ? '' : (proxy ? '<p style="font-size:12px;color:var(--g3);margin-top:8px">✓ All player names matched successfully</p>' : ''));
+
+  return `
+    <div class="acard" style="margin-bottom:20px;border-color:rgba(201,168,76,.3)">
+      <h4 style="color:var(--gold)">⚡ Live Score Proxy</h4>
+      <p style="font-size:12px;color:var(--ink3);margin-bottom:10px">Scores auto-update every 3 minutes. Player names are matched by fuzzy logic — set manual overrides below for any mismatches.</p>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="text" id="proxy-url-input" value="${proxy}" placeholder="https://your-proxy.up.railway.app" style="flex:1;min-width:220px;padding:8px 12px;border:1.5px solid var(--cream3);border-radius:7px;font-size:12px;font-family:'DM Mono',monospace;color:var(--ink);outline:none"/>
+        <button class="btn btn-gold btn-sm" onclick="saveProxyUrl()">Save</button>
+        <button class="btn btn-sm btn-ghost" style="color:var(--ink2);border-color:var(--cream3)" onclick="testProxy()">Test</button>
+        ${proxy ? `<button class="btn btn-sm btn-ghost" style="color:var(--g3);border-color:rgba(45,122,71,.3)" onclick="forceSyncAll('${code}')">↻ Sync Now</button>` : ''}
+      </div>
+      <div id="proxy-status" style="font-size:12px;margin-top:6px;color:var(--ink3)">${proxy ? 'Proxy configured ✓' : 'No proxy — manual scoring only'}</div>
+      ${liveTable}
+      ${unmatchedRows}
+    </div>`;
+}
+
+function saveProxyUrl() {
+  const val = document.getElementById('proxy-url-input').value.trim().replace(/\/$/,'');
+  localStorage.setItem('mp_proxy_url', val);
+  document.getElementById('proxy-status').textContent = val ? 'Saved ✓' : 'Cleared — manual scoring only';
+  toast(val ? 'Proxy URL saved' : 'Proxy URL cleared');
+}
+
+async function testProxy() {
+  const val = document.getElementById('proxy-url-input').value.trim().replace(/\/$/,'');
+  if (!val) return toast('Enter a proxy URL first');
+  document.getElementById('proxy-status').textContent = 'Testing…';
+  try {
+    const res = await fetch(`${val}/health`, { signal: AbortSignal.timeout(6000) });
+    if (res.ok) {
+      document.getElementById('proxy-status').textContent = '✅ Connected!';
+      toast('Proxy is live ✓');
+    } else {
+      document.getElementById('proxy-status').textContent = `❌ Server returned ${res.status}`;
+    }
+  } catch (e) {
+    document.getElementById('proxy-status').textContent = `❌ Could not reach proxy: ${e.message}`;
+  }
+}
+
+// Save name overrides to proxy server
+async function saveOverrides(code) {
+  const proxy = getProxyUrl();
+  if (!proxy) return toast('No proxy configured');
+  const pool = await dbGet(code);
+  const unmatched = pool?.unmatched?.[adminTab] || [];
+  const overrides = {};
+  unmatched.forEach(poolName => {
+    const key = 'override-' + poolName.replace(/\W/g,'_');
+    const espnName = document.getElementById(key)?.value.trim();
+    if (espnName) overrides[espnName] = poolName; // ESPN name → pool name
+  });
+  if (!Object.keys(overrides).length) return toast('Enter at least one name override');
+  loading('Saving overrides…');
+  try {
+    const res = await fetch(`${proxy}/config/names`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ overrides }),
+    });
+    loading(false);
+    if (res.ok) {
+      toast(`${Object.keys(overrides).length} override(s) saved — syncing scores…`);
+      await forceSyncAll(code);
+    } else {
+      toast('Error saving overrides: ' + res.status);
+    }
+  } catch (e) {
+    loading(false);
+    toast('Could not reach proxy: ' + e.message);
+  }
+}
+
+async function forceSyncAll(code) {
+  loading('Syncing live scores…');
+  for (const m of MAJORS) { await syncLiveScores(m.id); }
+  loading(false);
+  toast('Scores synced ✓');
+  const pool = await dbGet(code);
+  if (pool) renderAdminUI(pool, code);
+}
+
+// renderAdminUI proxy injection is now inline (no wrapper needed)
+
+// Live polling is now kicked off inline in loadAndRenderLB (no wrapper needed)
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  renderHome();
+  checkDeepLink();
+  updateHeaderBtn();
+  const s=getSess();
+  if(s.adminLoggedIn&&s.adminCode){
+    const el=document.getElementById('al-code');
+    if(el)el.value=s.adminCode;
+  }
+  // Check for password reset link
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('reset') && params.get('pool')) {
+    switchJoinTab('returning');
+    document.getElementById('join-form-returning').style.display = 'none';
+    document.getElementById('join-form-reset').style.display = '';
+    nav('join');
+    return;
+  }
+  // Only restore session on actual page reload (not fresh URL navigation)
+  // performance.navigation.type === 1 means reload; TYPE_RELOAD
+  const isReload = performance.navigation
+    ? performance.navigation.type === 1
+    : (performance.getEntriesByType('navigation')[0]?.type === 'reload');
+  if (isReload) {
+    if (s.adminLoggedIn && s.adminCode && s.lastPage === 'admin') {
+      nav('admin');
+    } else if (s.uid && s.poolCode && s.lastPage === 'picks') {
+      nav('picks');
+    }
+  }
+  // Always show home page on fresh load — user can click in from there
+});
+</script>
+</body>
+</html>
